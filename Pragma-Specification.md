@@ -19,6 +19,12 @@ This specification distinguishes two kinds:
 
 ## Standard Pragmas ##
 
+### Pragma MSG ###
+
+
+### Pragma TEST ###
+
+
 ### Pragma INLINE ###
 
 An `INLINE` pragma may be placed before the semicolon that terminates a procedure header. It represents a request to inline calls to a procedure so marked. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message is issued.
@@ -32,6 +38,43 @@ InlinePragma := ’<*’ INLINE ’*>’ ;
 ```
 
 [*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
+
+
+### Pragma NOINLINE ###
+
+Pragma `NOINLINE` represents a _mandate_ that a procedure shall not be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
+
+```antlr
+noinlinePragma := ’<*’ NOINLINE ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
+```
+
+### Pragma OUT ###
+
+### Pragma GENERATED ###
+
+### Pragma FORWARD ###
+
+### Pragma ENCODING ###
+
+### Pragma ALIGN ###
+
+### Pragma PADBITS ###
+
+### Pragma NORETURN ###
+
+### Pragma PURITY ###
+
+### Pragma SINGLEASSIGN ###
+
+### Pragma LOWLATENCY ###
+
+### Pragma VOLATILE ###
+
+### Pragma ISSUE ###
 
 
 ### Pragma DEPRECATED ###
@@ -57,6 +100,10 @@ privateToPragma := ’<*’ PRIVATETO '=' identList ’*>’ ;
 ```Modula-2
 DEFINITION MODULE Filesys0 <*PRIVATETO=Filesys*>;
 ```
+
+
+### Pragma ADDR ###
+
 
 ### Pragma FFI ###
 An `FFI` pragma may follow the module identifier in the header of a definition module and establishes the calling
