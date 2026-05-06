@@ -27,7 +27,7 @@ This specification distinguishes two kinds:
 
 ### Pragma PRESETS ###
 
-The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found.
+The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
 presetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
@@ -53,7 +53,7 @@ pragmaFileName := basename '.' compilerID '.prag' ;
 
 ### Pragma INLINE ###
 
-An `INLINE` pragma may be placed before the semicolon that terminates a procedure header. It represents a request to inline calls to a procedure so marked. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message is issued.
+An `INLINE` pragma may be placed before the semicolon that terminates a procedure header. It represents a request to inline calls to a procedure so marked. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
 
 ```antlr
 inlinePragma := ’<*’ INLINE ’*>’ ;
@@ -82,7 +82,7 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 Pragma `OUT` represents a *promise to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `OUT` parameter. The promise is kept if the language processor can prove that `v` is written to with the
 body of `p` in every possible runtime scenario, either by assignment or by passing `v` to an `OUT` parameter in a procedure call
-other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. The warning may be promoted to a compile time error via compiler setting.
+other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
 outPragma := ’<*’ OUT ’*>’ ;
@@ -123,13 +123,23 @@ TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 
 ### Pragma NORETURN ###
 
+Pragma `NORETURN` marks a regular procedure as non-returning. It represents a promise never to return in any runtime scenario. A compile time warning shall be emitted if the language processor cannot prove that the promise is kept. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+lowLatencyPragma := ’<*’ LOWLATENCY ’*>’ ;
+```
+
+```Modula-2
+VAR foo : INTEGER <*LOWLATENCY*>;
+```
+
 
 ### Pragma PURITY ###
 
 
 ### Pragma SINGLEASSIGN ###
 
-Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. The warning may be promoted to a compile time error via compiler setting.
+Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
 singleAssignPragma := ’<*’ SINGLEASSIGN ’*>’ ;
@@ -243,7 +253,7 @@ PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
 
 ## Implementation Defined Pragmas ##
 
-Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma is preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational message. An implementation may provide a compiler setting to promote the such a message to a warning, error or fatal error message.
+Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma is preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational message. A compiler switch may be provided to promote the warning to a warning, error or fatal error message.
 
 ```antlr
 ImplDefinedPragma :=
