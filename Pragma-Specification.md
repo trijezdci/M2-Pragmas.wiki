@@ -25,12 +25,25 @@ This specification distinguishes two kinds:
 ### Pragma TEST ###
 
 
+### Pragma PRESETS ###
+
+The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found.
+
+```antlr
+presetsPragma := ’<*’ INLINE ’*>’ ;
+```
+
+```Modula-2
+MDOULE Main; <*PRESETS=common, fooproj*>;
+```
+
+
 ### Pragma INLINE ###
 
 An `INLINE` pragma may be placed before the semicolon that terminates a procedure header. It represents a request to inline calls to a procedure so marked. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message is issued.
 
 ```antlr
-InlinePragma := ’<*’ INLINE ’*>’ ;
+inlinePragma := ’<*’ INLINE ’*>’ ;
 ```
 
 ```Modula-2
@@ -54,25 +67,36 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 ### Pragma OUT ###
 
+
 ### Pragma GENERATED ###
+
 
 ### Pragma FORWARD ###
 
+
 ### Pragma ENCODING ###
+
 
 ### Pragma ALIGN ###
 
+
 ### Pragma PADBITS ###
+
 
 ### Pragma NORETURN ###
 
+
 ### Pragma PURITY ###
+
 
 ### Pragma SINGLEASSIGN ###
 
+
 ### Pragma LOWLATENCY ###
 
+
 ### Pragma VOLATILE ###
+
 
 ### Pragma ISSUE ###
 
@@ -161,5 +185,5 @@ FOR plane IN array DO
     END (* FOR *)
   END (* FOR *)
 END; (* FOR *)
-<*JollyM2.UnrollLoops=FALSE|WARN*>
+<*JollyM2.UnrollLoops=FALSE*>
 ```
