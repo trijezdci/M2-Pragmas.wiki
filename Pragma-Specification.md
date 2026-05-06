@@ -30,7 +30,7 @@ This specification distinguishes two kinds:
 The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found.
 
 ```antlr
-presetsPragma := ’<*’ INLINE ’*>’ ;
+presetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
 ```
 
 ```Modula-2
