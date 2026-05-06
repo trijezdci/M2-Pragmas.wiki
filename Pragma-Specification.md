@@ -86,6 +86,19 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 ### Pragma FORWARD ###
 
+Pragma `FORWARD` represents a forward declaration of an identifier. It may be placed anywhere type or procedure declarations
+are legal. It should be the only such means in single-pass compilers and any occurrences shall be silently ignored by multi-pass processors without any analysis of the pragma body. Two kinds of forward declarations are encoded: Type and procedure.
+
+```antlr
+forwardPragma := '<*' FORWARD ( TYPE | PROC ) identList '*>' ;
+```
+
+```Modula-2
+<*FORWARD TYPE ListNode*>
+TYPE ListNodePtr = POINTER TO ListNode;
+TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
+```
+
 
 ### Pragma ENCODING ###
 
