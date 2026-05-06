@@ -129,6 +129,16 @@ TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 
 ### Pragma SINGLEASSIGN ###
 
+Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be issued for any violation the language processor detects. The warning may be promoted to a compile time error via compiler setting.
+
+```antlr
+singleAssignPragma := ’<*’ SINGLEASSIGN ’*>’ ;
+```
+
+```Modula-2
+VAR foo : INTEGER <*SINGLEASSIGN*>;
+```
+
 
 ### Pragma LOWLATENCY ###
 
