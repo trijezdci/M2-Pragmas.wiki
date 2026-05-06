@@ -183,7 +183,7 @@ PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
 
 ### Pragma PRIVATETO ###
 
-A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning is issued. A compiler switch may be provided to promote the warning to an error.
+A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning is emitted. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
 privateToPragma := ’<*’ PRIVATETO '=' identList ’*>’ ;
@@ -195,6 +195,16 @@ INTERFACE MODULE Filesys0 <*PRIVATETO=Filesys*>;
 
 
 ### Pragma ADDR ###
+
+Pragma `ADDR` maps a procedure or a global variable to a fixed memory address.
+
+```antlr
+addrPragma := ’<*’ ADDR '=' constExpr ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Reset <*ADDR=0x12*>;
+```
 
 
 ### Pragma FFI ###
