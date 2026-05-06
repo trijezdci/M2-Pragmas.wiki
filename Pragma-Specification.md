@@ -80,6 +80,18 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 ### Pragma OUT ###
 
+Pragma `OUT` represents a *promise to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `OUT` parameter. The promise is kept if the language processor can prove that `v` is written to with the
+body of `p' in every possible runtime scenario, either by assignment or by passing `v` to an `OUT` parameter in a procedure call
+other than via procedure variable. A compile time warning shall be issued if the promise is not kept. The warning may be promoted to a compile time error via compiler setting.
+
+```antlr
+outPragma := ’<*’ OUT ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Init ( VAR i : INTEGER <*OUT*> );
+```
+
 
 ### Pragma GENERATED ###
 
