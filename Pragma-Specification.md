@@ -34,7 +34,7 @@ presetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
 ```
 
 ```Modula-2
-MODULE Main; <*PRESETS=common, fooproj*>;
+MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
 
