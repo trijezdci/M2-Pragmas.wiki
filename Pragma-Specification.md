@@ -126,11 +126,11 @@ TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 Pragma `NORETURN` marks a regular procedure as non-returning. It represents a promise never to return in any runtime scenario. A compile time warning shall be emitted if the language processor cannot prove that the promise is kept. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
-lowLatencyPragma := ’<*’ LOWLATENCY ’*>’ ;
+noReturnPragma := ’<*’ NORETURN ’*>’ ;
 ```
 
 ```Modula-2
-VAR foo : INTEGER <*LOWLATENCY*>;
+PROCEDURE RebootSystem <*NORETURN*>;
 ```
 
 
