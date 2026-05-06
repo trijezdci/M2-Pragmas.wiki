@@ -98,7 +98,7 @@ privateToPragma := ’<*’ PRIVATETO '=' identList ’*>’ ;
 ```
 
 ```Modula-2
-DEFINITION MODULE Filesys0 <*PRIVATETO=Filesys*>;
+INTERFACE MODULE Filesys0 <*PRIVATETO=Filesys*>;
 ```
 
 
@@ -117,7 +117,7 @@ ForeignAPISpecifier := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
 
 ```Modula-2
 (* Interface to the C stdio library *)
-DEFINITION MODULE CStdIO <*FFI="C"*>;
+INTERFACE MODULE CStdIO <*FFI="C"*>;
 ```
 
 
