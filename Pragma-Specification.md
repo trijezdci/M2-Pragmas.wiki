@@ -82,7 +82,7 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 Pragma `OUT` represents a *promise to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `OUT` parameter. The promise is kept if the language processor can prove that `v` is written to with the
 body of `p` in every possible runtime scenario, either by assignment or by passing `v` to an `OUT` parameter in a procedure call
-other than via procedure variable. A compile time warning shall be issued if the promise is not kept. The warning may be promoted to a compile time error via compiler setting.
+other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. The warning may be promoted to a compile time error via compiler setting.
 
 ```antlr
 outPragma := ’<*’ OUT ’*>’ ;
@@ -129,7 +129,7 @@ TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 
 ### Pragma SINGLEASSIGN ###
 
-Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be issued for any violation the language processor detects. The warning may be promoted to a compile time error via compiler setting.
+Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. The warning may be promoted to a compile time error via compiler setting.
 
 ```antlr
 singleAssignPragma := ’<*’ SINGLEASSIGN ’*>’ ;
@@ -142,8 +142,28 @@ VAR foo : INTEGER <*SINGLEASSIGN*>;
 
 ### Pragma LOWLATENCY ###
 
+Pragma `LOWLATENCY` marks a local variable as latency critical. It represents a *suggestion* to the language processor to map the variable to a processor register. An informational compile time message shall be emitted if the suggestion is not followed.
+
+```antlr
+lowLatencyPragma := ’<*’ LOWLATENCY ’*>’ ;
+```
+
+```Modula-2
+VAR foo : INTEGER <*LOWLATENCY*>;
+```
+
 
 ### Pragma VOLATILE ###
+
+Pragma `VOLATILE` marks a global variable as volatile. By marking a variable volatile, the author states that its value may change during the lifetime of a program even if no write access can be deduced from source code analysis. An implementation shall neither eliminate any variable so marked, nor shall it emit any unused variable warning for any variable so marked.
+
+```antlr
+volatilePragma := ’<*’ VOLATILE ’*>’ ;
+```
+
+```Modula-2
+VAR foo : INTEGER <*VOLATILE*>;
+```
 
 
 ### Pragma ISSUE ###
