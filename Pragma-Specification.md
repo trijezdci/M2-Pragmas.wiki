@@ -165,8 +165,22 @@ END; (* Aligned *)
 When packing is specified, the allocation size of a field of an anonymous subrange of type `OCTET`, `CARDINAL` and `LONGCARD` is reduced to the smallest bit width required to encode its value range. Fields of any other type are aligned on octet boundaries when packing is specified.
 
 
-
 ### Pragma PADBITS ###
+
+Pragma `PADBITS` inserts a specified number of padding bits within a packed record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted when alignment is set to zero (packing).
+
+```antlr
+padbitsPragma := ’<*’ PADBITS '=' constExpr ’*>’ ;
+```
+
+```Modula-2
+TYPE Packed RECORD <*ALIGN=0*>
+  oneBit    : [0..1] OF OCTET; (* 1 bit *)
+  <*PADBITS=2*>                (* 2 bits *)
+  twoBits   : [0..3] OF OCTET; (* 2 bits *)
+  threeBits : [0..7] OF OCTET; (* 3 bits *)
+END; (* Packed *)
+```
 
 
 ### Pragma NORETURN ###
