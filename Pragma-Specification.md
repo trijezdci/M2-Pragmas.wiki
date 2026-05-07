@@ -155,9 +155,9 @@ PROCEDURE RebootSystem <*NORETURN*>;
 Pragma `PURITY` marks a function as non-pure, partially pure or fully pure, depending on its purity level:
 
 * Level 0 : the function may read and modify global state, may call functions of any level (default)
-* Level 1 : the function may read but not modify global state, may only call level 1 and 3 functions
-* Level 2 : the function may not read but modify global state, may only call level 2 and 3 functions
-* level 3 : the function may not read nor modify global state, may only call level 3 functions
+* Level 1 : the function may not read but modify global state, may only call level 1 and 3 functions
+* Level 2 : the function may read but not modify global state, may only call level 2 and 3 functions
+* Level 3 : the function may not read nor modify global state, may only call level 3 functions
 
 An implementation shall emit a compile time warning for any purity level violation detected. A compiler switch may be provided to promote the warning to an error.
 
