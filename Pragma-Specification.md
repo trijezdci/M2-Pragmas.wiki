@@ -209,7 +209,19 @@ VAR foo : INTEGER <*VOLATILE*>;
 ```
 
 
-### Pragma ISSUE ###
+### Pragma TICKET ###
+
+Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma may be automatically inserted and removed by the bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
+
+```antlr
+ticketPragma := ’<*’ TICKET '#' TicketNumber ’*>’ ;
+
+alias TicketNumber := wholeNumberLiteral ;
+```
+
+```Modula-2
+<*TICKET #123*>;
+```
 
 
 ### Pragma DEPRECATED ###
