@@ -21,6 +21,60 @@ This specification distinguishes two kinds:
 
 ### Pragma MSG ###
 
+Pragma `MSG` represents a directive to emit user defined console messages during compilation. There are four types of messages: informational messages, warnings, error messages and fatal error messages. A message mode selector determines the message type. Console messages consist of a quoted string literal, the value of a compile time constant or value pragma, or a comma separated list of these components. A value pragma is a pragma that represents a compile time setting.
+
+```antlr
+pragmaMSG :=
+  '<*' MSG '=' msgMode ':' msgComponent ( ',' msgComponent )* '*>' ;
+
+.msgMode :=
+  INFO | WARN | ERROR | FATAL ;
+
+msgComponent :=
+  String | constQualident | '$(' valuePragmaDenoter ')'
+
+.valuePragmaDenoter := ALIGN | ENCODING | ImplDefinedValuePragmaDenoter ;
+
+```
+
+A value pragma is dereferenced by enclosing its pragma denoter in parentheses prefixed by a dollar sign.
+
+```Modula-2
+<*MSG=INFO : "The current alignment value is ", $(ALIGN)*>
+```
+
+#### Message Mode INFO ####
+
+Message mode selector `INFO` is used to emit user defined information during compilation. Emitting an informational message does not change the error or warning count of the current compilation run and it does not cause compilation to fail or abort. A compiler switch may be provided to silence informational messages.
+
+```Modula-2
+<*MSG=INFO : "Library documentation is available at http://foolib.org"*>
+```
+
+#### Message Mode WARN ####
+
+Message mode selector `WARN` is used to emit user defined warnings during compilation. Emitting a warning message increments the warning count of the current compilation run but does not cause compilation to fail or abort.
+
+```Modula-2
+<*MSG=WARN : "foo exceeds maximum value. A default value of 100 will be used instead."*>
+```
+
+#### Message Mode ERROR ####
+
+Message mode selector `ERROR` is used to emit user defined error messages during compilation. Emitting an error message increments the error count of the current compilation run and causes compilation to fail but will not cause an abort.
+
+```Modula-2
+<*MSG=ERROR : "Value of foo is outside of its legal range of [1..100]."*>
+```
+
+#### Message Mode FATAL ####
+
+Message mode selector `FATAL` is used to emit user defined fatal error messages during compilation. Emitting a fatal error message increments the error count of the current compilation run and causes the compilation to fail and abort immediately.
+
+```Modula-2
+<*MSG=FATAL : "Unsupported target architecture."*>
+```
+
 
 ### Pragma TELL ###
 
