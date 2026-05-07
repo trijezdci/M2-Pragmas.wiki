@@ -292,13 +292,15 @@ VAR foo : INTEGER <*VOLATILE*>;
 Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma may be automatically inserted and removed by the bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
 
 ```antlr
-ticketPragma := ’<*’ TICKET '#' TicketNumber ’*>’ ;
+ticketPragma := ’<*’ TICKET '#' TicketNumber ( '[' URL ']' )? ’*>’ ;
 
-alias TicketNumber := wholeNumberLiteral ;
+alias TicketNumber = NumberLiteral ;
+
+.URL := <RFC3986 compliant URL> ;
 ```
 
 ```Modula-2
-<*TICKET #123*>;
+<*TICKET #123 [https://github.com/m2sf/m2c/issues/123] *>;
 ```
 
 
