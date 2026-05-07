@@ -22,7 +22,39 @@ This specification distinguishes two kinds:
 ### Pragma MSG ###
 
 
-### Pragma TEST ###
+### Pragma TELL ###
+
+Pragma `TELL` represents a directive for pragma introspection. It may be used to report (a) whether a given pragma is supported and (b) whether a compiler switch is turned on or off.
+
+```antlr
+pragmaTELL :=
+  "<*" TELL pragmaTestExpr ":"
+  msgMode ( msgText )? "|" msgMode ( msgText )? "*>" ;
+
+pragmaTestExpr :=
+  pragmaDenoter | "?(" pragmaDenoter ")" ;
+
+.pragmaDenoter :=
+  ADDR | ALIGN | DEPRECATED | ENCODING | FFI | FFIDENT | FORWARD | GENERATED | INLINE |
+  LOWLATENCY | MSG | NOINLINE | NORETURN | OUT | PADBITS | PURITY | PRESETS |
+  PRIVATETO | SINGLEASSIGN | TELL | TICKET | VOLATILE | implDefPragmaDenoter
+  ;
+
+msgText :=
+  String | constQualident ;
+```
+
+#### Verifying the presence of a pragma ####
+
+```Modula-2
+<*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
+```
+
+#### Testing a compiler switch pragma ####
+
+```Modula-2
+<*TELL JollyM2.UnrollLoops : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
+```
 
 
 ### Pragma PRESETS ###
