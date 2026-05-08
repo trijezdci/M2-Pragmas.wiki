@@ -243,6 +243,18 @@ The pragma controls which characters are permitted within quoted literals and co
 | Other BOM | mandatory     | Support is implementation defined;                        |
 |           |               | BOM and encoding specifier must match.                    |
 
+An implementation that supports ASCII only, shall recognise encoding specifier `ASCII` and ignore any UTF8 BOM but reject any non-ASCII characters within the source file. An implementation that supports UTF8 shall recognise encoding specifiers `ASCII` and `UTF8`. Support for any other encodings is implementation defined. Only one encoding pragma per source file is permitted.
+
+#### Encoding Verification ####
+
+The encoding specifier may be followed by a comma separated list of arbitrary code point samples. Each code point sample consists of a quoted character and its respective character code.
+
+```Modula-2
+<*ENCODING="UTF8" : "é"=0uE9, "©"=0uA9, "€"=0u20AC*>
+```
+
+If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than 16 samples. Excess samples shall be ignored and a warning shall be emitted.
+
 
 ### Pragma ALIGN ###
 
