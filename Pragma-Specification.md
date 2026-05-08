@@ -216,6 +216,33 @@ TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 
 ### Pragma ENCODING ###
 
+Pragma `ENCODING` specifies the character encoding of the enclosing source file.
+
+```antlr
+encodingPragma := ’<*’ ENCODING '=' ( '"ASCII"' | '"UTF8"' ) ( ':' codePointSampleList )? ’*>’ ;
+
+codePointSampleList := codePointSample ( ',' codePointSample )* ;
+
+codePointSample := quotedCharacterLiteral '=' characterCode ;
+
+alias quotedCharacterLiteral = StringLiteral ;
+
+alias characterCode = NumberLiteral ;
+```
+
+The pragma controls which characters are permitted within quoted literals and comments within the enclosing source file.
+
+| BOM       | Encoding      | Characters Permitted in Quoted Literals and Comments      |
+|-----------|---------------|-----------------------------------------------------------|
+| No BOM    | not specified | only characters permitted by the grammar                  |
+|           | `ASCII`       |                                                           |
+|           | `UTF8`        | additionally any printable character encodable in UTF8    |
+| UTF8 BOM  | not specified | only characters permitted by the grammar                  |
+|           | `ASCII`       |                                                           |
+|           | `UTF8`        | additionally any printable character encodable in UTF8    |
+| Other BOM | mandatory     | Support is implementation defined;                        |
+|           |               | BOM and encoding specifier must match.                    |
+
 
 ### Pragma ALIGN ###
 
