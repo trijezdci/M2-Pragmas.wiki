@@ -166,11 +166,11 @@ PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
 
 ### Pragma IN ###
 
-Pragma `IN` represents a *promise *not* to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
+Pragma `IN` represents a *promise **not** to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
 body of `p` in every possible runtime scenario, by absence of assignment and by not passing `v` to any `VAR` parameter not marked as an `IN` parameter in a procedure call other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
-outPragma := ’<*’ IN ’*>’ ;
+inPragma := ’<*’ IN ’*>’ ;
 ```
 
 ```Modula-2
