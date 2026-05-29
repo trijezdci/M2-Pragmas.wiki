@@ -287,33 +287,40 @@ INTERFACE MODULE Foolib <*ALIGN=TSIZE(CARDINAL)*> ;
 When the pragma is placed at the end of an array type definition, its scope is the array type definition and it determines the alignment of the array type's components. Permitted alignment values range from one to 32 octets.
 
 ```Modula-2
-TYPE Array 10 OF OCTET <*ALIGN=4*> ;
+TYPE Aligned = ARRAY 10 OF OCTET <*ALIGN=4*> ;
 ```
 
 When the pragma is placed within the body of a record type definition, its scope is the record type definition and it determines the alignment of the record type's fields following the pragma. A record type definition may contain multiple `ALIGN` pragmas. Permitted alignment values range from zero to 32 octets. A value of zero specifies packing.
 
 
 ```Modula-2
-TYPE Aligned RECORD
+TYPE Aligned = RECORD
   <*ALIGN=2*> foo, bar : INTEGER; (* 16-bit aligned *)
   <*ALIGN=4*> baz, bam : INTEGER; (* 32-bit aligned *)
   <*ALIGN=0*> bits, bobs : [0..15] OF OCTET; (* packed *)
 END; (* Aligned *)
 ```
 
-When packing is specified, the allocation size of a field of an anonymous subrange of type `OCTET`, `CARDINAL` and `LONGCARD` is reduced to the smallest bit width required to encode its value range. Fields of any other type are aligned on octet boundaries when packing is specified.
+
+### Pragma PACKED ###
+
+Pragma `PACKED` within a record type definition marks the type as packed. When packing is specified, the allocation size of a field of an anonymous subrange of type `OCTET`, `CARDINAL` and `LONGCARD` is reduced to the smallest bit width required to encode its value range. Fields of any other type are aligned on octet boundaries.
+
+```antlr
+packedPragma := ’<*’ PACKED ’*>’ ;
+```
 
 
 ### Pragma PADBITS ###
 
-Pragma `PADBITS` inserts a specified number of padding bits within a packed record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted when alignment is set to zero (packing).
+Pragma `PADBITS` inserts a specified number of padding bits within a packed record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
 
 ```antlr
 padbitsPragma := ’<*’ PADBITS '=' constExpr ’*>’ ;
 ```
 
 ```Modula-2
-TYPE Packed RECORD <*ALIGN=0*>
+TYPE Packed = RECORD <*PACKED*>
   oneBit    : [0..1] OF OCTET; (* 1 bit *)
   <*PADBITS=2*>                (* 2 bits *)
   twoBits   : [0..3] OF OCTET; (* 2 bits *)
