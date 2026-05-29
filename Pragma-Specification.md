@@ -449,8 +449,23 @@ PROCEDURE Reset <*ADDR=0x12*>;
 ```
 
 
+### Pragma ABI ###
+An `ABI` pragma may follow the module identifier in the header of an implementation module and establishes the calling
+convention of the specified foreign API, language and its execution environment for the module.
+
+```antlr
+FFIPragma := ’<*’ ABI ’=’ ForeignABISpecifier ’*>’ ;
+
+ForeignABISpecifier := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
+```
+
+```Modula-2
+(* Modula-2 implementation of the C stdio library *)
+IMPLEMENTATION MODULE stdio <*ABI="C"*>;
+```
+
 ### Pragma FFI ###
-An `FFI` pragma may follow the module identifier in the header of a definition module and establishes the calling
+An `FFI` pragma may follow the module identifier in the header of an interface module and establishes the calling
 convention of the specified foreign API, language and its execution environment for the module.
 
 ```antlr
@@ -460,7 +475,7 @@ ForeignAPISpecifier := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
 ```
 
 ```Modula-2
-(* Interface to the C stdio library *)
+(* Modula-2 interface to the C stdio library *)
 INTERFACE MODULE CStdIO <*FFI="C"*>;
 ```
 
@@ -468,7 +483,8 @@ INTERFACE MODULE CStdIO <*FFI="C"*>;
 ### Pragma FFIDENT ###
 
 An `FFIDENT` pragma may follow the identifier of a constant, type, variable, procedure or function definition or
-declaration to map the identifier to the foreign API identifier specified in the pragma body.
+declaration to map the identifier to the foreign API/ABI identifier specified in the pragma body. This pragma is
+only valid within a module whose module header has been marked with the ABI or FFI pragma.
 
 ```antlr
 FFIdentPramga := ’<*’ FFIDENT ’=’ ForeignIdentifier ’*>’ ;
