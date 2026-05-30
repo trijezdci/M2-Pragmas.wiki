@@ -278,26 +278,33 @@ Pragma `ALIGN` controls memory alignment. The alignment is specified in octets a
 alignPragma := ’<*’ ALIGN '=' constExpr ’*>’ ;
 ```
 
-When the pragma is placed in a module header, it has module scope and determines the default alignment within the module.
+When the pragma is placed within a module header, it has module scope and determines the default alignment within the module.
 
 ```Modula-2
 INTERFACE MODULE Foolib <*ALIGN=8*> ;
 ```
 
-When the pragma is placed at the end of an array type definition, its scope is the array type definition and it determines the alignment of the array type's components.
+When the pragma is placed within an array type definition, its scope is the type definition and it determines the alignment of the array type's components.
 
 ```Modula-2
 TYPE Aligned = ARRAY 10 OF OCTET <*ALIGN=4*> ;
 ```
 
-When the pragma is placed within the body of a record type definition, its scope is the record type definition and it determines the alignment of the record type's fields following the pragma. A record type definition may contain multiple `ALIGN` pragmas.
+When the pragma is placed at the beginning of the body of a record type definition, its scope is the record type definition and it determines the default alignment for field definitions without alignment pragmas.
+
+```Modula-2
+TYPE Aligned = RECORD <*ALIGN=2*> (* 16-bit default field alignment *)
+  ...
+END; (* Aligned *)
+```
+
+When the pragma is placed within a field definition of a record type definition, its scope is the field definition and it determines the alignment of the field definition.
 
 
 ```Modula-2
 TYPE Aligned = RECORD
-  <*ALIGN=2*> foo, bar : INTEGER; (* 16-bit aligned *)
-  <*ALIGN=4*> baz, bam : INTEGER; (* 32-bit aligned *)
-  <*ALIGN=0*> bits, bobs : [0..15] OF OCTET; (* packed *)
+  foo, bar : INTEGER <*ALIGN=2*> ; (* 16-bit aligned *)
+  baz, bam : INTEGER <*ALIGN=4*> ; (* 32-bit aligned *)
 END; (* Aligned *)
 ```
 
