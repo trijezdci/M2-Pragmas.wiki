@@ -311,7 +311,7 @@ END; (* Aligned *)
 When the pragma is placed within a variable definition, its scope is the variable definition and it determines variable alignment.
 
 ```Modula-2
-VAR x, y, z : LONGREAL <*ALIGN=16*>  (* 128-bit alignment *)
+VAR x, y, z : LONGREAL <*ALIGN=16*> ; (* 128-bit alignment *)
 
 ```
 
