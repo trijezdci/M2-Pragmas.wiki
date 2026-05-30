@@ -90,7 +90,7 @@ pragmaTestExpr :=
 
 .pragmaDenoter :=
   ABI | ADDR | ALIGN | BLIND | DEPRECATED | ENCODING | FFI | FFIDENT |
-  FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MSG | NOINLINE | NORETURN |
+  FORWARD | GENERATED | IN | LOWLATENCY | MACRO | MSG | NOINLINE | NORETURN |
   OUT | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | SINGLEASSIGN | TELL |
   TICKET | VOLATILE | WEAK | implDefPragmaDenoter
   ;
@@ -138,16 +138,16 @@ pragmaFileName := basename '.' compilerID '.prag' ;
 ```
 
 
-### Pragma INLINE ###
+### Pragma MACRO ###
 
-An `INLINE` pragma may be placed before the semicolon that terminates a procedure header. It represents a request to inline calls to a procedure so marked. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
+A `MACRO` pragma may be placed immediatly before a procedure header. It represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
 
 ```antlr
-inlinePragma := ’<*’ INLINE ’*>’ ;
+inlinePragma := ’<*’ MACRO ’*>’ ;
 ```
 
 ```Modula-2
-(*Macro*) PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
+<*Macro*> PROCEDURE colour ( point : Point ) : Colour;
 ```
 
 [*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
@@ -155,7 +155,7 @@ inlinePragma := ’<*’ INLINE ’*>’ ;
 
 ### Pragma NOINLINE ###
 
-Pragma `NOINLINE` represents a _mandate_ that a procedure shall not be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
+Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `MACRO` and `NOINLINE` with any given procedure is mutually exclusive.
 
 ```antlr
 noinlinePragma := ’<*’ NOINLINE ’*>’ ;
