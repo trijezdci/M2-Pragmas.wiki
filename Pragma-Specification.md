@@ -373,7 +373,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-loc
 Pragma `WEAK` marks a function as *weakly pure*, or in short *weak*. The pragma is placed within the procedure header of both the function declaration and definition. A *weak* function does not cause any side effects but may be impacted by non-local state. Marking a function *weak* thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked *pure* or *weak*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
 
 ```antlr
-purePragma := ’<*’ WEAK ’*>’ ;
+weakPragma := ’<*’ WEAK ’*>’ ;
 ```
 
 ```Modula-2
@@ -385,7 +385,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non
 Pragma `BLIND` marks a function as *blindly mutative*, or in short *blind*. The pragma is placed within the procedure header of both the function declaration and definition. A *blind* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
 
 ```antlr
-purePragma := ’<*’ BLIND ’*>’ ;
+blindPragma := ’<*’ BLIND ’*>’ ;
 ```
 
 ```Modula-2
