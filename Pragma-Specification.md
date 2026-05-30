@@ -272,25 +272,25 @@ If a sample list is specified, a verification shall be carried out by matching t
 
 ### Pragma ALIGN ###
 
-Pragma `ALIGN` controls memory alignment. The alignment is specified in octets.
+Pragma `ALIGN` controls memory alignment. The alignment is specified in octets and may not be zero.
 
 ```antlr
 alignPragma := ’<*’ ALIGN '=' constExpr ’*>’ ;
 ```
 
-When the pragma is placed in a module header, it has module scope and determines the default alignment within the module. Permitted alignment values range from one to 32 octets.
+When the pragma is placed in a module header, it has module scope and determines the default alignment within the module.
 
 ```Modula-2
-INTERFACE MODULE Foolib <*ALIGN=TSIZE(CARDINAL)*> ;
+INTERFACE MODULE Foolib <*ALIGN=8*> ;
 ```
 
-When the pragma is placed at the end of an array type definition, its scope is the array type definition and it determines the alignment of the array type's components. Permitted alignment values range from one to 32 octets.
+When the pragma is placed at the end of an array type definition, its scope is the array type definition and it determines the alignment of the array type's components.
 
 ```Modula-2
 TYPE Aligned = ARRAY 10 OF OCTET <*ALIGN=4*> ;
 ```
 
-When the pragma is placed within the body of a record type definition, its scope is the record type definition and it determines the alignment of the record type's fields following the pragma. A record type definition may contain multiple `ALIGN` pragmas. Permitted alignment values range from zero to 32 octets. A value of zero specifies packing.
+When the pragma is placed within the body of a record type definition, its scope is the record type definition and it determines the alignment of the record type's fields following the pragma. A record type definition may contain multiple `ALIGN` pragmas.
 
 
 ```Modula-2
