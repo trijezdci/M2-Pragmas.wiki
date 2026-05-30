@@ -356,23 +356,40 @@ PROCEDURE RebootSystem <*NORETURN*>;
 ```
 
 
-### Pragma PURITY ###
+### Pragma PURE ###
 
-Pragma `PURITY` marks a function as non-pure, partially pure or fully pure, depending on its purity level:
-
-* Level 0 : the function may read and modify global state, may call functions of any level (default)
-* Level 1 : the function may not read but modify global state, may only call level 1 and 3 functions
-* Level 2 : the function may read but not modify global state, may only call level 2 and 3 functions
-* Level 3 : the function may not read nor modify global state, may only call level 3 functions
-
-An implementation shall emit a compile time warning for any purity level violation detected. A compiler switch may be provided to promote the warning to an error.
+Pragma `PURE` marks a function as pure. The pragma is placed within the procedure header of both the function declaration and definition. A pure function does not cause any side effects and is not impacted by non-local state. Marking a function pure thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked pure. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
 
 ```antlr
-purityPragma := ’<*’ PURITY '=' ( '0' | '1' | '2' | '3' ) ’*>’ ;
+purePragma := ’<*’ PURE ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*PURITY=3*>; (* pure and side-effect free *)
+PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* pure and side-effect free *)
+```
+
+### Pragma WEAK ###
+
+Pragma `WEAK` marks a function as weakly pure. The pragma is placed within the procedure header of both the function declaration and definition. A weakly pure function does not cause any side effects but may be impacted by non-local state. Marking a function weakly pure thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked pure or weakly pure. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
+
+```antlr
+purePragma := ’<*’ WEAK ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non-local state *)
+```
+
+### Pragma BLIND ###
+
+Pragma `BLIND` marks a function as blindly mutative. The pragma is placed within the procedure header of both the function declaration and definition. A **blind** function may cause side effects but is not impacted by non-local state. Marking a function **blind** thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked **pure** or **blind**. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
+
+```antlr
+purePragma := ’<*’ BLIND ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE foo ( bar : Bar ) : Baz <*BLIND*> ; (* will not read but may modify non-local state *)
 ```
 
 
