@@ -89,9 +89,10 @@ pragmaTestExpr :=
   pragmaDenoter | "?(" pragmaDenoter ")" ;
 
 .pragmaDenoter :=
-  ADDR | ALIGN | DEPRECATED | ENCODING | FFI | FFIDENT | FORWARD | GENERATED | IN |
-  INLINE | LOWLATENCY | MSG | NOINLINE | NORETURN | OUT | PADBITS | PURITY | PRESETS |
-  PRIVATETO | SINGLEASSIGN | TELL | TICKET | VOLATILE | implDefPragmaDenoter
+  ABI | ADDR | ALIGN | BLIND | DEPRECATED | ENCODING | FFI | FFIDENT |
+  FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MSG | NOINLINE | NORETURN |
+  OUT | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | SINGLEASSIGN | TELL |
+  TICKET | VOLATILE | WEAK | implDefPragmaDenoter
   ;
 
 msgText :=
@@ -358,7 +359,7 @@ PROCEDURE RebootSystem <*NORETURN*>;
 
 ### Pragma PURE ###
 
-Pragma `PURE` marks a function as *pure*. The pragma is placed within the procedure header of both the function declaration and definition. A *pure* function does not cause any side effects and is not impacted by non-local state. Marking a function *pure* thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked *pure*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
+Pragma `PURE` marks a function as *pure*. The pragma is placed within the procedure header of both the function declaration and definition. A *pure* function does not cause any side effects and is not impacted by non-local state. Marking a function *pure* thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked *pure*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 purePragma := ’<*’ PURE ’*>’ ;
@@ -370,7 +371,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-loc
 
 ### Pragma WEAK ###
 
-Pragma `WEAK` marks a function as *weakly pure*, or in short *weak*. The pragma is placed within the procedure header of both the function declaration and definition. A *weak* function does not cause any side effects but may be impacted by non-local state. Marking a function *weak* thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked *pure* or *weak*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
+Pragma `WEAK` marks a function as *weakly pure*, or in short *weak*. The pragma is placed within the procedure header of both the function declaration and definition. A *weak* function does not cause any side effects but may be impacted by non-local state. Marking a function *weak* thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked *pure* or *weak*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 weakPragma := ’<*’ WEAK ’*>’ ;
@@ -382,7 +383,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non
 
 ### Pragma BLIND ###
 
-Pragma `BLIND` marks a function as *blindly mutative*, or in short *blind*. The pragma is placed within the procedure header of both the function declaration and definition. A *blind* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch may be provided to promote the warning to a compile time error.
+Pragma `BLIND` marks a function as *blindly mutative*, or in short *blind*. The pragma is placed within the procedure header of both the function declaration and definition. A *blind* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 blindPragma := ’<*’ BLIND ’*>’ ;
@@ -395,7 +396,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*BLIND*> ; (* will not read but may modify no
 
 ### Pragma SINGLEASSIGN ###
 
-Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. A compiler switch may be provided to promote the warning to an error.
+Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 singleAssignPragma := ’<*’ SINGLEASSIGN ’*>’ ;
@@ -451,7 +452,7 @@ alias TicketNumber = NumberLiteral ;
 
 ### Pragma DEPRECATED ###
 
-A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch may be provided to promote the warning to an error.
+A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 deprecatedPragma := ’<*’ DEPRECATED ’*>’ ;
@@ -463,7 +464,7 @@ PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
 
 ### Pragma PRIVATETO ###
 
-A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning is emitted. A compiler switch may be provided to promote the warning to an error.
+A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 privateToPragma := ’<*’ PRIVATETO '=' identList ’*>’ ;
@@ -539,7 +540,7 @@ PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
 
 ## Implementation Defined Pragmas ##
 
-Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma is preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational message. A compiler switch may be provided to promote the warning to a warning, error or fatal error message.
+Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma is preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational message. A compiler switch may be provided to promote the informational message to a warning, error or fatal error message.
 
 ```antlr
 ImplDefinedPragma :=
