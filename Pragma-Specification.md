@@ -147,7 +147,7 @@ pragmaMACRO := ’<*’ MACRO ’*>’ ;
 ```
 
 ```Modula-2
-<*Macro*> PROCEDURE colour ( point : Point ) : Colour;
+<*MACRO*> PROCEDURE colour ( point : Point ) : Colour;
 ```
 
 [*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
