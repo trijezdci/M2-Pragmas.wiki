@@ -166,11 +166,11 @@ pragmaUNSET := ’<*’ UNSET ’*>’ ;
 An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
 
 ```antlr
-pragmaMACRO := ’<*’ MACRO ’*>’ ;
+pragmaINLINE := ’<*’ INLINE ’*>’ ;
 ```
 
 ```Modula-2
-<*MACRO*> PROCEDURE colour ( point : Point ) : Colour;
+PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
 ```
 
 [*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
