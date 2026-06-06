@@ -145,6 +145,19 @@ The filename of a pragma file consists of its basename, the short identifier of 
 pragmaFileName := basename '.' compilerID '.prag' ;
 ```
 
+### Pragma UNSET ###
+
+The `UNSET` pragma represents a directive to unset all compiler settings applied by the most recent `PRESETS` pragma. It may be placed anywhere before or after a token in a compilation unit but it may occur only after a corresponding `PRESETS` pragma. A compile time warning shall be emitted if no corresponding `PRESETS` pragma is present. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+pragmaUNSET := ’<*’ UNSET ’*>’ ;
+```
+
+```Modula-2
+<*PRESETS=foobar*>
+...
+<*UNSET*>
+```
 
 ### Pragma INLINE ###
 
