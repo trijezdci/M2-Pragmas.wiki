@@ -19,6 +19,14 @@ This specification distinguishes two kinds:
 
 ## Standard Pragmas ##
 
+The following standard pragmas are defined:
+
+[`MSG`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-MSG),
+[`TELL`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-TELL),
+[`PRESETS`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-PRESETS),
+[`UNSET`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-UNSET),
+
+
 ### Pragma MSG ###
 
 Pragma `MSG` represents a directive to emit user defined console messages during compilation. There are four types of messages: informational messages, warnings, error messages and fatal error messages. A message mode selector determines the message type. Console messages consist of a quoted string literal, the value of a compile time constant or value pragma, or a comma separated list of these components. A value pragma is a pragma that represents a compile time setting.
@@ -89,10 +97,10 @@ pragmaTestExpr :=
   pragmaDenoter | "?(" pragmaDenoter ")" ;
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | BLIND | DEPRECATED | ENCODING | FFI | FFIDENT |
-  FORWARD | GENERATED | IN | LOWLATENCY | MACRO | MSG | NOINLINE | NORETURN |
+  ABI | ADDR | ALIGN | DEPRECATED | DET | ENCODING | FFI | FFIDENT | FORWARD |
+  GENERATED | IN | INLINE | LOWLATENCY | MEMMGT | MSG | NOINLINE | NORETURN |
   OUT | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | SINGLEASSIGN | TELL |
-  TICKET | VOLATILE | WEAK | implDefPragmaDenoter
+  TICKET | UNSET | VOLATILE | WEAK | implDefPragmaDenoter
   ;
 
 msgText :=
@@ -138,9 +146,9 @@ pragmaFileName := basename '.' compilerID '.prag' ;
 ```
 
 
-### Pragma MACRO ###
+### Pragma INLINE ###
 
-A `MACRO` pragma may be placed immediatly before a procedure header. It represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
+An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
 
 ```antlr
 pragmaMACRO := ’<*’ MACRO ’*>’ ;
@@ -381,16 +389,16 @@ pragmaWEAK := ’<*’ WEAK ’*>’ ;
 PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non-local state *)
 ```
 
-### Pragma BLIND ###
+### Pragma DET ###
 
-Pragma `BLIND` marks a function as *blindly mutative*, or in short *blind*. The pragma is placed within the procedure header of both the function declaration and definition. A *blind* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+Pragma `DET` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
-pragmaBLIND := ’<*’ BLIND ’*>’ ;
+pragmaDET := ’<*’ DET ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*BLIND*> ; (* will not read but may modify non-local state *)
+PROCEDURE foo ( bar : Bar ) : Baz <*DET*> ; (* will not read but may modify non-local state *)
 ```
 
 
