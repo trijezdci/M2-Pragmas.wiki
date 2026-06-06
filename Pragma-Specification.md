@@ -178,7 +178,7 @@ PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
 
 ### Pragma NOINLINE ###
 
-Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `MACRO` and `NOINLINE` with any given procedure is mutually exclusive.
+Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
 
 ```antlr
 pragmaNOINLINE := ’<*’ NOINLINE ’*>’ ;
