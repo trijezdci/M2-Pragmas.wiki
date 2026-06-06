@@ -25,6 +25,8 @@ The following standard pragmas are defined:
 [`TELL`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
 [`PRESETS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets),
 [`UNSET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset),
+[`INLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline),
+[`NOINLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noqqqinline),
 
 
 ### Pragma MSG ###
