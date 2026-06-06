@@ -21,10 +21,10 @@ This specification distinguishes two kinds:
 
 The following standard pragmas are defined:
 
-[`MSG`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-MSG),
-[`TELL`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-TELL),
-[`PRESETS`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-PRESETS),
-[`UNSET`](https://github.com/m2sf/m2bsk/wiki/Pragma-Specification#Pragma-UNSET),
+[`MSG`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-msg),
+[`TELL`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
+[`PRESETS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets),
+[`UNSET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset),
 
 
 ### Pragma MSG ###
