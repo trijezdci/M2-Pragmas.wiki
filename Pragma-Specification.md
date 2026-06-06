@@ -391,7 +391,7 @@ PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non
 
 ### Pragma DET ###
 
-Pragma `DET` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *blind* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *blind*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+Pragma `DET` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *deterministic* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *deterministic*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 pragmaDET := ’<*’ DET ’*>’ ;
