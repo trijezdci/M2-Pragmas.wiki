@@ -241,11 +241,6 @@ INTERFACE MODULE Filesys0 <*PRIVATETO=Filesys*>;
 
 Pragma `GC` marks a module as either providing or requiring a garbage collecting memory allocator. The pragma must be placed in both the interface and implementation. If any procedure within a library module marked with the pragma calls an allocator not marked with the pragma, either directly, or indirectly via the Wirthian Macros `NEW` and `DISPOSE` a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
-
-When a client module marked with the pragma makes calls to the memory allocator, the module providing the memory allocator must also be marked 
-
-(1) a module providing a memory allocator as garbage collecting, and a client module. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
-
 ```antlr
 pragmaGC := ’<*’ GC ’*>’ ;
 ```
