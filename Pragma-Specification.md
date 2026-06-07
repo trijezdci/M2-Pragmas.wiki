@@ -23,10 +23,33 @@ The following standard pragmas are defined:
 
 [`MSG`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-msg),
 [`TELL`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
+[`ENCODING`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
+[`GENERATED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-generated),
+[`DEPRECATED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated),
+[`TICKET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ticket),
 [`PRESETS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets),
 [`UNSET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset),
+[`PRIVATETO`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
+[`GC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-cg),
+[`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[`PACKED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed),
+[`PADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits),
+[`PURE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
+[`WEAK`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak),
+[`DET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-det),
 [`INLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline),
-[`NOINLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noqqqinline),
+[`NOINLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noinline),
+[`NORETURN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noreturn),
+[`IN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in),
+[`OUT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out),
+[`LOWLATENCY`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
+[`VOLATILE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-volatile),
+[`SINGLEASSIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-singleassign),
+[`ADDR`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-addr),
+[`ABI`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi),
+[`FFI`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffi),
+[`FFIDENT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident),
+[`FORWARD`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-forward).
 
 
 ### Pragma MSG ###
@@ -183,6 +206,36 @@ timestamp := hours ':' minutes ':' seconds '+' timezone ;
 ```
 
 
+### Pragma DEPRECATED ###
+
+A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
+
+```antlr
+pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
+```
+
+
+### Pragma TICKET ###
+
+Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma is intended for automatic insertion and removal by a bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
+
+```antlr
+pragmaTICKET := ’<*’ TICKET '#' TicketNumber ( '[' URL ']' )? ’*>’ ;
+
+alias TicketNumber = NumberLiteral ;
+
+.URL := <RFC3986 compliant URL> ;
+```
+
+```Modula-2
+<*TICKET #123 [https://github.com/m2sf/m2c/issues/123] *>;
+```
+
+
 ### Pragma PRESETS ###
 
 The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found. A compiler switch may be provided to promote the warning to an error.
@@ -247,79 +300,6 @@ pragmaGC := ’<*’ GC ’*>’ ;
 
 ```Modula-2
 INTERFACE MODULE Foobar <*GC*>;
-```
-
-
-### Pragma INLINE ###
-
-An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
-
-```antlr
-pragmaINLINE := ’<*’ INLINE ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
-```
-
-[*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
-
-
-### Pragma NOINLINE ###
-
-Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
-
-```antlr
-pragmaNOINLINE := ’<*’ NOINLINE ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
-```
-
-
-### Pragma IN ###
-
-Pragma `IN` represents a *promise **not** to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
-body of `p` in every possible runtime scenario, by absence of assignment and by not passing `v` to any `VAR` parameter not marked as an `IN` parameter in a procedure call other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaIN := ’<*’ IN ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE WriteString ( VAR s : ARRAY OF CHAR <*IN*> );
-```
-
-
-### Pragma OUT ###
-
-Pragma `OUT` represents a *promise to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `OUT` parameter. The promise is kept if the language processor can prove that `v` is written to with the
-body of `p` in every possible runtime scenario, either by assignment or by passing `v` to an `OUT` parameter in a procedure call
-other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaOUT := ’<*’ OUT ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Init ( VAR i : INTEGER <*OUT*> );
-```
-
-
-### Pragma FORWARD ###
-
-Pragma `FORWARD` represents a forward declaration of an identifier. It may be placed anywhere type or procedure declarations
-are legal. It should be the only such means in single-pass compilers and any occurrences shall be silently ignored by multi-pass processors without any further analysis of the pragma body. Only type and procedure identifiers may be forward declared.
-
-```antlr
-pragmaFORWARD := '<*' FORWARD identList '*>' ;
-```
-
-```Modula-2
-<*FORWARD ListNode*>
-TYPE ListNodePtr = POINTER TO ListNode;
-TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 ```
 
 
@@ -396,19 +376,6 @@ END; (* Packed *)
 ```
 
 
-### Pragma NORETURN ###
-
-Pragma `NORETURN` marks a regular procedure as non-returning. It represents a promise never to return in any runtime scenario. A compile time warning shall be emitted if the language processor cannot prove that the promise is kept. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaNORETURN := ’<*’ NORETURN ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE RebootSystem <*NORETURN*>;
-```
-
-
 ### Pragma PURE ###
 
 Pragma `PURE` marks a function as *pure*. The pragma is placed within the procedure header of both the function declaration and definition. A *pure* function does not cause any side effects and is not impacted by non-local state. Marking a function *pure* thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked *pure*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
@@ -446,22 +413,79 @@ PROCEDURE foo ( bar : Bar ) : Baz <*DET*> ; (* will not read but may modify non-
 ```
 
 
-### Pragma SINGLEASSIGN ###
+### Pragma INLINE ###
 
-Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. A compiler switch shall be provided to promote the warning to an error.
+An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
 
 ```antlr
-pragmaSINGLEASSIGN := ’<*’ SINGLEASSIGN ’*>’ ;
+pragmaINLINE := ’<*’ INLINE ’*>’ ;
 ```
 
 ```Modula-2
-VAR foo : INTEGER <*SINGLEASSIGN*>;
+PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
+```
+
+[*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
+
+
+### Pragma NOINLINE ###
+
+Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
+
+```antlr
+pragmaNOINLINE := ’<*’ NOINLINE ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Draw ( point : Point ) <*NOINLINE*>;
+```
+
+
+### Pragma NORETURN ###
+
+Pragma `NORETURN` marks a regular procedure as non-returning. It represents a promise never to return in any runtime scenario. A compile time warning shall be emitted if the language processor cannot prove that the promise is kept. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+pragmaNORETURN := ’<*’ NORETURN ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE RebootSystem <*NORETURN*>;
+```
+
+
+### Pragma IN ###
+
+Pragma `IN` represents a *promise **not** to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
+body of `p` in every possible runtime scenario, by absence of assignment and by not passing `v` to any `VAR` parameter not marked as an `IN` parameter in a procedure call other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+pragmaIN := ’<*’ IN ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE WriteString ( VAR s : ARRAY OF CHAR <*IN*> );
+```
+
+
+### Pragma OUT ###
+
+Pragma `OUT` represents a *promise to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `OUT` parameter. The promise is kept if the language processor can prove that `v` is written to with the
+body of `p` in every possible runtime scenario, either by assignment or by passing `v` to an `OUT` parameter in a procedure call
+other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+pragmaOUT := ’<*’ OUT ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Init ( VAR i : INTEGER <*OUT*> );
 ```
 
 
 ### Pragma LOWLATENCY ###
 
-Pragma `LOWLATENCY` marks a local variable as latency critical. It represents a *suggestion* to the language processor to map the variable to a processor register. An informational compile time message shall be emitted if the suggestion is not followed.
+Pragma `LOWLATENCY` marks a formal parameter or a local variable as latency critical. It represents a *suggestion* to the language processor to optimise access time for example by mapping the parameter or variable to a processor register. An informational compile time message shall be emitted if the suggestion is not followed.
 
 ```antlr
 pragmaLOWLATENCY := ’<*’ LOWLATENCY ’*>’ ;
@@ -485,34 +509,18 @@ VAR foo : INTEGER <*VOLATILE*>;
 ```
 
 
-### Pragma TICKET ###
+### Pragma SINGLEASSIGN ###
 
-Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma may be automatically inserted and removed by the bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
+Pragma `SINGLEASSIGN` marks a variable as a single-assignment variable. Such a variable should be assigned to only once in every possible runtime scenario. A compile time warning shall be emitted for any violation the language processor detects. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
-pragmaTICKET := ’<*’ TICKET '#' TicketNumber ( '[' URL ']' )? ’*>’ ;
-
-alias TicketNumber = NumberLiteral ;
-
-.URL := <RFC3986 compliant URL> ;
+pragmaSINGLEASSIGN := ’<*’ SINGLEASSIGN ’*>’ ;
 ```
 
 ```Modula-2
-<*TICKET #123 [https://github.com/m2sf/m2c/issues/123] *>;
+VAR foo : INTEGER <*SINGLEASSIGN*>;
 ```
 
-
-### Pragma DEPRECATED ###
-
-A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
-```
 
 ### Pragma ADDR ###
 
@@ -574,6 +582,21 @@ alias ForeignIdentifier = QuotedLiteral ;
 (* Interface to an OpenVMS SMG library routine *)
 PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
   ( displayID, pasteboardID : INTEGER; row, column : INTEGER ) : CARDINAL;
+```
+
+
+### Pragma FORWARD ###
+
+Pragma `FORWARD` represents a forward declaration of an identifier. It may be placed anywhere type or procedure declarations
+are legal. The pragma is intended for automatic insertion by a preprocessor prior to compilation on a single-pass compiler and should be the only such means in single-pass compilers to handle forward references. Only type and procedure identifiers may be forward declared. In the event that such a preprocessed source file is compiled on a multi-pass compiler, any occurrences of the pragma shall be silently ignored without any further analysis of the pragma body.
+```antlr
+pragmaFORWARD := '<*' FORWARD identList '*>' ;
+```
+
+```Modula-2
+<*FORWARD ListNode*>
+TYPE ListNodePtr = POINTER TO ListNode;
+TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
 ```
 
 
