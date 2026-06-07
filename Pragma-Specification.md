@@ -306,7 +306,7 @@ INTERFACE MODULE Foobar <*GC*>;
 
 ### Pragma ARC ###
 
-Pragma `ARC` marks a module or a data type as requiring automatic reference counting. The pragma must be placed in both the interface and implementation or both the declaration and definition. A supporting language processor shall use the marking alongside pragmas `OWNER`, `BORROWER`, `RETAIN`, `RELEASE` and `COPY` to inject calls to retain and release procedures to facilitate automatic reference counting.
+Pragma `ARC` marks a module or a data type as requiring automatic reference counting. The pragma must be placed in both the interface and implementation or both the declaration and definition. A supporting language processor shall use the marking alongside pragmas `OWNER`, `BORROWER`, `RETAIN` and `RELEASE` to inject retain and release procedure calls where necessary in order to facilitate automatic reference counting.
 
 
 ```antlr
@@ -388,6 +388,32 @@ TYPE Packed = RECORD <*PACKED*>
   twoBits   : [0..3] OF OCTET; (* 2 bits *)
   threeBits : [0..7] OF OCTET; (* 3 bits *)
 END; (* Packed *)
+```
+
+
+### Pragma RETAIN ###
+
+Pragma `RETAIN` marks a procedure as incrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
+
+```antlr
+pragmaRETAIN := ’<*’ RETAIN ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Retain ( s : String ) <*RETAIN*>;
+```
+
+
+### Pragma RELEASE ###
+
+Pragma `RELEASE` marks a procedure as decrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
+
+```antlr
+pragmaRELEASE := ’<*’ RELEASE ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Release ( s : String ) <*RELEASE*>;
 ```
 
 
@@ -495,6 +521,34 @@ pragmaOUT := ’<*’ OUT ’*>’ ;
 
 ```Modula-2
 PROCEDURE Init ( VAR i : INTEGER <*OUT*> );
+```
+
+
+### Pragma OWNER ###
+
+Pragma `OWNER` marks a formal parameter, a local variable or a record field as _owner_ of a reference counted object. This property is also known as a _strong reference_. When used with a formal parameter, it must be present in both the procedure's declaration and definition.  The use of pragmas `OWNER` and `BORROWER` with any given entity is mutually exclusive.
+
+
+```antlr
+pragmaOWNER := ’<*’ OWNER ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE New ( VAR s : String <*OWNER*> ); (* allocates new String object and passes ownership to s *)
+```
+
+
+### Pragma BORROWER ###
+
+Pragma `BORROWER` marks a formal parameter, a local variable or a record field as _borrower_ of a reference counted object. This property is also known as a _weak reference_. When used with a formal parameter, it must be present in both the procedure's declaration and definition.  The use of pragmas `OWNER` and `BORROWER` with any given entity is mutually exclusive.
+
+
+```antlr
+pragmaBORROWER := ’<*’ BORROWER ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Length ( VAR s : String <*BORROWER*> ) : CARDINAL; (* returns length, does not pass ownership *)
 ```
 
 
