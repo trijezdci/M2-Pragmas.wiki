@@ -31,6 +31,7 @@ The following standard pragmas are defined:
 [`UNSET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset),
 [`PRIVATETO`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
 [`GC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-cg),
+[`ARC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
 [`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
 [`PACKED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed),
 [`PADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits),
@@ -300,6 +301,20 @@ pragmaGC := ’<*’ GC ’*>’ ;
 
 ```Modula-2
 INTERFACE MODULE Foobar <*GC*>;
+```
+
+
+### Pragma ARC ###
+
+Pragma `ARC` marks a module or a data type as requiring automatic reference counting. The pragma must be placed in both the interface and implementation or both the declaration and definition. A supporting language processor shall use the marking alongside pragmas `OWNER`, `BORROWER`, `RETAIN`, `RELEASE` and `COPY` to inject calls to retain and release procedures to facilitate automatic reference counting.
+
+
+```antlr
+pragmaARC := ’<*’ ARC ’*>’ ;
+```
+
+```Modula-2
+INTERFACE MODULE Foobar <*ARC*>;
 ```
 
 
