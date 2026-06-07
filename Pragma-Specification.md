@@ -35,6 +35,8 @@ The following standard pragmas are defined:
 [`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
 [`PACKED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed),
 [`PADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits),
+[`RETAIN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain),
+[`RELEASE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
 [`PURE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
 [`WEAK`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak),
 [`DET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-det),
@@ -43,6 +45,8 @@ The following standard pragmas are defined:
 [`NORETURN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noreturn),
 [`IN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in),
 [`OUT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out),
+[`OWNER`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner),
+[`BORROWER`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
 [`LOWLATENCY`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
 [`VOLATILE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-volatile),
 [`SINGLEASSIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-singleassign),
@@ -123,10 +127,11 @@ pragmaTestExpr :=
   pragmaDenoter | "?(" pragmaDenoter ")" ;
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | DEPRECATED | DET | ENCODING | FFI | FFIDENT | FORWARD |
-  GENERATED | IN | INLINE | LOWLATENCY | MEMMGT | MSG | NOINLINE | NORETURN |
-  OUT | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | SINGLEASSIGN | TELL |
-  TICKET | UNSET | VOLATILE | WEAK | implDefPragmaDenoter
+  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DET | ENCODING | FFI |
+  FFIDENT | FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MEMMGT | MSG |
+  NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO |
+  PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VOLATILE |
+  WEAK | implDefPragmaDenoter
   ;
 
 msgText :=
