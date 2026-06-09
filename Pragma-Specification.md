@@ -194,19 +194,6 @@ The encoding specifier may be followed by a comma separated list of arbitrary co
 If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than 16 samples. Excess samples shall be ignored and a warning shall be emitted.
 
 
-### Pragma DEPRECATED ###
-
-A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
-```
-
-
 ### Pragma VARIANT ###
 
 Pragma `VARIANT` tags a file as specific to one or more user defined variants and sub-variant of the source code. The language processor may use the information to detect mismatch between a variant requested in the invocation the variant encoded in the pragma. A compile time warning shall be emitted when such a mismatch is detected. A compiler switch may be provided to promote the warning to an error.
