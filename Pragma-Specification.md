@@ -196,7 +196,7 @@ If a sample list is specified, a verification shall be carried out by matching t
 
 ### Pragma VARIANT ###
 
-Pragma `VARIANT` tags a file as specific to one or more user defined variants and sub-variant of the source code. The language processor may use the information to detect mismatch between a variant requested in the invocation the variant encoded in the pragma. A compile time warning shall be emitted when such a mismatch is detected. A compiler switch may be provided to promote the warning to an error.
+Pragma `VARIANT` tags a file as specific to one or more user defined variants and sub-variants of the source code. The language processor may use the information to detect mismatches between a variant requested in the invocation and the variant or variants encoded in the pragma. A compile time warning shall be emitted when such a mismatch is encountered. A compiler switch may be provided to promote the warning to an error.
 
 
 ```antlr
