@@ -40,7 +40,7 @@ The following standard pragmas are defined:
 [`RELEASE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
 [`PURE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
 [`WEAK`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak),
-[`DET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-det),
+[`DETM`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-detm),
 [`INLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline),
 [`NOINLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noinline),
 [`NORETURN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noreturn),
@@ -128,10 +128,10 @@ pragmaTestExpr :=
   pragmaDenoter | "?(" pragmaDenoter ")" ;
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DET | ENCODING | FFI |
-  FFIDENT | FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MEMMGT | MSG |
-  NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO |
-  PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
+  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DETM | ENCODING | FFI |
+  FFIDENT | FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MSG | NOINLINE |
+  NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO | PURE |
+  RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
   VOLATILE | WEAK | implDefPragmaDenoter
   ;
 
@@ -461,16 +461,16 @@ pragmaWEAK := ’<*’ WEAK ’*>’ ;
 PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non-local state *)
 ```
 
-### Pragma DET ###
+### Pragma DETM ###
 
-Pragma `DET` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *deterministic* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *deterministic*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+Pragma `DETM` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *deterministic* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *deterministic*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
-pragmaDET := ’<*’ DET ’*>’ ;
+pragmaDETM := ’<*’ DETM ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*DET*> ; (* will not read but may modify non-local state *)
+PROCEDURE foo ( bar : Bar ) : Baz <*DETM*> ; (* will not read but may modify non-local state *)
 ```
 
 
