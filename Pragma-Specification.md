@@ -246,14 +246,14 @@ alias TicketNumber = NumberLiteral ;
 
 ### Pragma DEPRECATED ###
 
-A `DEPRECATED` pragma may follow the identifier of a constant, type, variable, procedure or function definition or declaration and marks the identifier deprecated. When such an identifier is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
+A `DEPRECATED` pragma marks a constant, a variable, a type or a procedure as deprecated. When the identifier of a deprecated entity is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
 pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE Foo <*DEPRECATED*> ( bar : Bar );
+PROCEDURE Foo ( bar : Bar ) <*DEPRECATED*>;
 ```
 
 
