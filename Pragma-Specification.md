@@ -35,6 +35,7 @@ The following standard pragmas are defined:
 [`ARC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
 [`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
 [`PACKED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed),
+[`LEADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-leadbits),
 [`PADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits),
 [`RETAIN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain),
 [`RELEASE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
@@ -129,9 +130,9 @@ pragmaTestExpr :=
 
 .pragmaDenoter :=
   ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DETM | ENCODING | FFI |
-  FFIDENT | FORWARD | GENERATED | IN | INLINE | LOWLATENCY | MSG | NOINLINE |
-  NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO | PURE |
-  RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
+  FFIDENT | FORWARD | GENERATED | IN | INLINE | LEADBITS | LOWLATENCY | MSG |
+  NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO |
+  PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
   VOLATILE | WEAK | implDefPragmaDenoter
   ;
 
@@ -390,6 +391,23 @@ Pragma `PACKED` within a record type definition marks the type as packed. When p
 
 ```antlr
 pragmaPACKED := ’<*’ PACKED ’*>’ ;
+```
+
+
+### Pragma LEADBITS ###
+
+Pragma `LEADBITS` directs the language processor to inserts a specified number of padding bits at the start of a field list sequence within a record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
+
+```antlr
+pragmaLEADBITS := ’<*’ LEADBITS '=' constExpr ’*>’ ;
+```
+
+```Modula-2
+TYPE Packed = RECORD <*PACKED; LEADBITS=2*>
+  oneBit    : [0..1] OF OCTET; (* 1 bit *)
+  twoBits   : [0..3] OF OCTET; (* 2 bits *)
+  threeBits : [0..7] OF OCTET; (* 3 bits *)
+END; (* Packed *)
 ```
 
 
