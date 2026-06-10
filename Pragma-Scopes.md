@@ -1,4 +1,6 @@
-| Pragma | File | `MODULE` | `CONST` | `VAR` List | `VAR` Item | `ARRAY` | `RECORD` Header | `RECORD` Field List | `RECORD` Field | `TYPE` (other) | `PROCEDURE` Header | `PROCEDURE` Param List | `PROCEDURE` Param | Point Forward | None |
+|        | File | `MODULE` | `CONST` | `VAR` | `VAR` | `ARRAY` | `RECORD` | `RECORD`   | `RECORD` | `TYPE`  | `PROCEDURE` | `PROCEDURE` | `PROCEDURE` | Point Forward | None |
+
+| Pragma | File |          |         | List  | Item  |         | Header   | Field List | Field    | (other) | Header      | Param List  | Param       |               |      |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`ABI`** | | **✓** | | | | | | | | | | | | | |
 | **`ADDR`** | | | | **✓** | | | | | | | **✓** | | | | |
