@@ -185,13 +185,13 @@ An implementation that supports ASCII only, shall recognise encoding specifier `
 
 #### Encoding Verification ####
 
-The encoding specifier may be followed by a comma separated list of arbitrary code point samples. Each code point sample consists of a quoted character and its respective character code.
+The encoding specifier may be followed by a comma separated list of arbitrary code point samples. Each code point sample consists of a quoted character and its respective character code. If samples are chosen wisely, three or four samples will suffice to verify the encoding with near 100% certainty. Such a sample list for UTF8 is given in the example below.
 
 ```Modula-2
-<*ENCODING="UTF8" : "é"=0uE9, "©"=0uA9, "€"=0u20AC*>
+<*ENCODING="UTF8" : "é"=0uE9, "€"=0u20AC, "¥"=0uA5, "§"=0uA7*>
 ```
 
-If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than 16 samples. Excess samples shall be ignored and a warning shall be emitted.
+If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than 8 samples. Excess samples shall be ignored and a warning shall be emitted.
 
 
 ### Pragma VARIANT ###
