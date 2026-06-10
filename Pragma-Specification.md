@@ -396,7 +396,7 @@ pragmaPACKED := ’<*’ PACKED ’*>’ ;
 
 ### Pragma LEADBITS ###
 
-Pragma `LEADBITS` directs the language processor to inserts a specified number of padding bits at the start of a field list sequence within a record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
+Pragma `LEADBITS` directs the language processor to inserts a specified number of padding bits at the start of a field list sequence within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
 
 ```antlr
 pragmaLEADBITS := ’<*’ LEADBITS '=' constExpr ’*>’ ;
@@ -413,7 +413,7 @@ END; (* Packed *)
 
 ### Pragma PADBITS ###
 
-Pragma `PADBITS` inserts a specified number of padding bits within a packed record type declaration. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
+Pragma `PADBITS` directs the language processor to append a specified number of padding bits to one or more fields within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
 
 ```antlr
 pragmaPADBITS := ’<*’ PADBITS '=' constExpr ’*>’ ;
@@ -421,10 +421,9 @@ pragmaPADBITS := ’<*’ PADBITS '=' constExpr ’*>’ ;
 
 ```Modula-2
 TYPE Packed = RECORD <*PACKED*>
-  oneBit    : [0..1] OF OCTET; (* 1 bit *)
-  <*PADBITS=2*>                (* 2 bits *)
-  twoBits   : [0..3] OF OCTET; (* 2 bits *)
-  threeBits : [0..7] OF OCTET; (* 3 bits *)
+  oneBit    : [0..1] OF OCTET <*PADBITS=2*>; (* 1 bit data + 2 bits padding *)
+  twoBits   : [0..3] OF OCTET;               (* 2 bits data, no padding *)
+  threeBits : [0..7] OF OCTET                (* 3 bits data, no padding *)
 END; (* Packed *)
 ```
 
