@@ -1,1 +1,1 @@
-![pragma scope table](https://github.com/user-attachments/assets/de6bc1ff-b4b8-4f35-9db7-1d536bc38c3d)
+![pragma scope table](https://github.com/user-attachments/assets/644f0d7c-ff8c-48d0-b338-d30409bc0891)
