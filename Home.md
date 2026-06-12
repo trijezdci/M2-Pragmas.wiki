@@ -1,3 +1,7 @@
+## Portable Pragmas for Pascal, Modula-2 and Oberon ##
+
+This document represents a common portable pragma specification for Wirthian languages and their dialects. The pragmas are designed both for adoption in new compiler projects and retrofitting to existing compilers without polluting the existing grammar. The specification is currently divided into three sections:
+
 ### Pragma Scopes ###
 [Pragma Scopes](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes)
 
