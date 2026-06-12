@@ -64,10 +64,10 @@ Pragmas with parameter list item scope may be placed after a parameter's identif
 
 ### Point-Forward Scope
 
-Pragmas with point-forward scope may be placed anywhere within the module body, before or after a token, another pragma or a comment.
+Pragmas with point-forward scope may be placed anywhere within the module body where an import, a declaration or definition, a statement or a comment may appear
 
 
 ### No Scope
 
-Pragmas without scope may be placed anywhere an import, a declaration or definition, a statement or a comment may appear, but **always** strictly after any and all pragmas with file scope.
+Pragmas without scope may be placed after anywhere within a source file, after any and all pragmas with file scope, anywhere an import, a declaration or definition, a statement or a comment may appear.
 
