@@ -69,5 +69,5 @@ Pragmas with point-forward scope may be placed anywhere within the module body w
 
 ### No Scope
 
-Pragmas without scope may be placed after anywhere within a source file, after any and all pragmas with file scope, anywhere an import, a declaration or definition, a statement or a comment may appear.
+Pragmas without scope may be placed anywhere within a source file, after any and all pragmas with file scope, anywhere an import, a declaration or definition, a statement or a comment may appear.
 
