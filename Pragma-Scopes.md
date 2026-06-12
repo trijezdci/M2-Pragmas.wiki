@@ -32,7 +32,6 @@ Pragmas with file scope apply to the entire file. The following pragmas **always
 
 Pragmas with module scope apply to the module. The following pragmas **always** have module scope:
 
-`PRIVATETO`, `GC`, `ARC`, `ABI` and `FFI`.
 [**`PRIVATETO`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
 [**`GC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-gc),
 [**`ARC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
@@ -88,7 +87,6 @@ Pragmas with record scope apply to a record type. The following pragmas **always
 [**`LEADBITS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-leadbits) and
 [**`PACKED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed).
 
-
 The following pragmas **may** have record scope, depending on their placement.
 
 [**`ALIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align) and
@@ -125,7 +123,6 @@ Pragmas with type scope apply to any type other than record types. The following
 
 Pragmas with procedure scope apply to a procedure. The following pragmas **always** have record scope:
 
-``, ``, ``, ``, ``, ``, `` and ``.
 [**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
 [**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
 [**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
