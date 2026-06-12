@@ -2,7 +2,9 @@
 
 Pragmas with [file scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#file-scope) may be placed strictly in order
 
-(1) `ENCODING`, (2) `VARIANT`, (3) `GENERATED`
+(1) [**`ENCODING`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
+(2) [**`VARIANT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-variant),
+(3) [**`GENERATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-generated)
 
 possibly before or after a comment, but **always before** the module header.
 
