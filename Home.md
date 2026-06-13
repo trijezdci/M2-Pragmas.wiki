@@ -10,3 +10,6 @@ This document represents a common portable pragma specification for Wirthian lan
 
 ### Pragma Specification ###
 [Pragma Specification](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification)
+
+### Pragma Grammar ###
+[Pragma Grammar](https://github.com/trijezdci/M2-Pragmas/blob/main/grammar/pragma-grammar.gll)
