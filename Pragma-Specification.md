@@ -276,7 +276,7 @@ in any order, but not any other syntax.
 ```antlr
 pragmaFile := ( blockComment* implDefPragmaBlock* )* ;
 
-implDefinedPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
+implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
 ```
 
 The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
