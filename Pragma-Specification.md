@@ -707,7 +707,7 @@ msgText :=
 <*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
 ```
 
-#### Printing the value of a Value Pragma ####
+#### Printing the Value of a Value Pragma ####
 
 ```Modula-2
 <*TELL $(JollyM2.UnrollLoops) : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
