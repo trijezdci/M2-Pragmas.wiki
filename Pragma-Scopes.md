@@ -165,7 +165,8 @@ Pragmas with parameter list item scope apply to a single parameter within a proc
 
 Pragmas with point-forward scope apply from the point forward where they are placed. The following parameters **always** have point-forward scope:
 
-[**`FORWARD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-foward),
+[**`ENDFWD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-endfwd),
+[**`FORWARD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-forward),
 [**`PRESETS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets) and
 [**`UNSET`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset).
 
