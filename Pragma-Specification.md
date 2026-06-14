@@ -702,7 +702,7 @@ pragmaFORWARD := '<*' FORWARD '*>' ;
 ```Modula-2
 <*FORWARD*> PROCEDURE Foo ( bar : Bar ); <*ENDFWD*>
 PROCEDURE Baz ( bar : Bar );
-BEGIN Foo(bar) END;
+BEGIN Foo(bar) END Baz;
 ```
 
 
