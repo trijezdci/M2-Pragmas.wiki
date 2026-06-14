@@ -1,4 +1,4 @@
-A pragma annotates a syntactic entity is is associated with. The pragma is said to have the scope of the syntactic entity. There are 14 categories.
+A pragma annotates a syntactic entity is is associated with. The pragma is said to have the scope of the syntactic entity. There are 17 categories.
 
 [File Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#file-scope),
 [Module Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#module-scope),
@@ -8,6 +8,9 @@ A pragma annotates a syntactic entity is is associated with. The pragma is said 
 [Record Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#record-scope),
 [Field List Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#field-list-scope),
 [Field List Item Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#field-list-item-scope),
+[Procedure Type Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#procedure-type-scope),
+[Formal Type List Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#formal-type-list-scope),
+[Formal Type List Iten Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#formal-type-list-item-scope),
 [Other Type Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#other-type-scope),
 [Procedure Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#procedure-scope),
 [Parameter List Scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#parameter-list-scope),
@@ -111,9 +114,44 @@ Pragmas with field list item scope apply to a single record field within a field
 [**`PADBITS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits).
 
 
+### Procedure Type Scope
+
+Pragmas with procedure type scope apply to a procedure type. The following pragmas **may** have procedure scope, depending on their placement.
+
+[**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[**`NORETURN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`PURE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident),
+[**`WEAK`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner).
+[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated).
+
+
+### Formal Type List Scope
+
+Pragmas with formal type list scope apply to a procedure type's formal type list. The following pragmas **may** have formal type list scope, depending on their placement.
+
+[**`BORROWER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`IN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in),
+[**`LOWLATENCY`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
+[**`OUT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out) and
+[**`OWNER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner).
+
+
+### Formal Type List Item Scope
+
+Pragmas with formal type list item scope apply to a single formal type within a procedure type's formal type list. The following pragmas **may** have formal type list item scope, depending on their placement.
+
+[**`BORROWER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`IN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in),
+[**`LOWLATENCY`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
+[**`OUT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out) and
+[**`OWNER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner).
+
+
 ### Other Type Scope
 
-Pragmas with type scope apply to any type other than record types. The following pragmas **may** have type scope, depending on their placement.
+Pragmas with _other type scope_ apply to any type other than record types. The following pragmas **may** have type scope, depending on their placement.
 
 [**`ALIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align) and
 [**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated).
@@ -121,22 +159,22 @@ Pragmas with type scope apply to any type other than record types. The following
 
 ### Procedure Scope
 
-Pragmas with procedure scope apply to a procedure. The following pragmas **always** have record scope:
+Pragmas with procedure scope apply to a procedure. The following pragmas **always** have procedure scope:
 
-[**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
-[**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
-[**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
-[**`NORETURN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
-[**`PURE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident),
-[**`RELEASE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
-[**`RETAIN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency) and
-[**`WEAK`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner).
+[**`RELEASE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency) and
+[**`RETAIN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency).
 
 The following pragmas **may** have procedure scope, depending on their placement.
 
 [**`ADDR`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-addr),
-[**`FFIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident) and
-[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated).
+[**`FFIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident),
+[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated),
+[**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[**`NORETURN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`PURE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident) and
+[**`WEAK`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner).
 
 
 ### Parameter List Scope
