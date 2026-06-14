@@ -44,6 +44,21 @@ Pragmas with [field list scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pra
 Pragmas with [field list item scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#field-list-item-scope) may be placed after a field's identifier **before** a separating comma, or the identifier list's terminating colon.
 
 
+### Procedure Type Scope
+
+Pragmas with [procedure type scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#procedure-type-scope) may be placed at the end of a procedure type definition **before** the terminating semicolon.
+
+
+### Formal Type List Scope
+
+Pragmas with [formal type list scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#formal-type-list-scope) may be placed at the end of a formal type list **before** the separating semicolon or the terminating closing parenthesis.
+
+
+### Formal Type List Item Scope
+
+Pragmas with [formal type list item scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#formal-type-list-item-scope) may be placed after a formal type's identifier **before** a separating comma or the formal type list's terminating closing parenthesis.
+
+
 ### Other Type Scope
 
 Pragmas with any [other type scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#other-type-scope) may be placed at the end of the type definition **before** the terminating semicolon.
@@ -51,12 +66,12 @@ Pragmas with any [other type scope](https://github.com/trijezdci/M2-Pragmas/wiki
 
 ### Procedure Scope
 
-Pragmas with [procedure scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#procedure-scope) may be placed at the end of the procedure header **before** the terminating semicolon.
+Pragmas with [procedure scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#procedure-scope) may be placed at the end of a procedure header **before** the terminating semicolon.
 
 
 ### Parameter List Scope
 
-Pragmas with [parameter list scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#parameter-list-scope) may be placed at the end of a formal parameter list **before** the separating semicolon or the terminating closing paranthesis.
+Pragmas with [parameter list scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#parameter-list-scope) may be placed at the end of a formal parameter list **before** the separating semicolon or the terminating closing parenthesis.
 
 
 ### Parameter List Item Scope
