@@ -26,6 +26,7 @@ The following standard pragmas are defined:
 [`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
 [`ARC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
 [`BORROWER`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[`CONTIGUOUS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-contiguous),
 [`DEPRECATED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated),
 [`DETM`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-detm),
 [`ENCODING`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
@@ -39,6 +40,7 @@ The following standard pragmas are defined:
 [`INLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline),
 [`LEADBITS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-leadbits),
 [`LOWLATENCY`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
+[`MEMALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-memalign),
 [`MSG`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-msg),
 [`NOINLINE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noinline),
 [`NORETURN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noreturn),
@@ -50,6 +52,7 @@ The following standard pragmas are defined:
 [`PRIVATETO`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
 [`PURE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
 [`RELEASE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
+[`RESIDENT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-resident),
 [`RETAIN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain),
 [`SINGLEASSIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-singleassign),
 [`TELL`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
@@ -341,27 +344,43 @@ INTERFACE MODULE Foobar <*ARC*>;
 ```
 
 
-### Pragma ALIGN ###
+### Pragma MEMALIGN ###
 
 Pragma `ALIGN` controls memory alignment. The alignment is specified in octets and may not be zero.
+
+```antlr
+pragmaMEMALIGN := ’<*’ MEMALIGN '=' constExpr ’*>’ ;
+```
+
+When the pragma is placed within a module header, it has module scope and determines the default memory alignment within the module.
+
+```Modula-2
+INTERFACE MODULE Foolib <*MEMALIGN=8*> ;
+```
+
+When the pragma is placed within a constant definition, it has constant scope and determines the memory alignment of the constant.
+
+```Modula-2
+CONST Table = { 10, 20, 30, 40, 50 } <*MEMALIGN=4*> ;
+```
+
+When the pragma is placed within a type definition, it has type definition scope and it determines the memory alignment of instances of the type.
+
+```Modula-2
+TYPE Buffer = ARRAY 512 OF OCTET <*MEMALIGN=8*> ;
+```
+
+
+### Pragma ALIGN ###
+
+Pragma `ALIGN` controls field alignment within records. The alignment is specified in octets and may not be zero.
 
 ```antlr
 pragmaALIGN := ’<*’ ALIGN '=' constExpr ’*>’ ;
 ```
 
-When the pragma is placed within a module header, it has module scope and determines the default alignment within the module.
 
-```Modula-2
-INTERFACE MODULE Foolib <*ALIGN=8*> ;
-```
-
-When the pragma is placed within an array type definition, its scope is the type definition and it determines the alignment of the array type's components.
-
-```Modula-2
-TYPE Aligned = ARRAY 10 OF OCTET <*ALIGN=4*> ;
-```
-
-When the pragma is placed at the beginning of the body of a record type definition, its scope is the record type definition and it determines the default alignment for field definitions without alignment pragmas.
+When the pragma is placed at the end of a record header, it has record scope and it determines the default alignment for field definitions without alignment pragmas.
 
 ```Modula-2
 TYPE Aligned = RECORD <*ALIGN=2*> (* 16-bit default field alignment *)
@@ -369,7 +388,7 @@ TYPE Aligned = RECORD <*ALIGN=2*> (* 16-bit default field alignment *)
 END; (* Aligned *)
 ```
 
-When the pragma is placed within a field definition of a record type definition, its scope is the field definition and it determines the alignment of the field definition.
+When the pragma is placed within a field list definition of a record type, it has field list scope and it determines the alignment of the field list.
 
 
 ```Modula-2
@@ -379,11 +398,13 @@ TYPE Aligned = RECORD
 END; (* Aligned *)
 ```
 
-When the pragma is placed within a variable definition, its scope is the variable definition and it determines variable alignment.
+When the pragma is placed after a field identifier, it has field list item scope and it determines the alignment of the field.
 
 ```Modula-2
-VAR x, y, z : LONGREAL <*ALIGN=16*> ; (* 128-bit alignment *)
-
+TYPE Aligned = RECORD <*ALIGN=4*>
+  foo <*ALIGN=2*>, bar : INTEGER  ; (* foo is 16-bit aligned, bar is 32-bit aligned *)
+  baz, bam <*ALIGN=2*> : INTEGER  ; (* baz is 32-bit aligned, bam is 16-bit aligned *)
+END; (* Aligned *)
 ```
 
 
@@ -440,6 +461,19 @@ pragmaRETAIN := ’<*’ RETAIN ’*>’ ;
 
 ```Modula-2
 PROCEDURE Retain ( s : String ) <*RETAIN*>;
+```
+
+
+### Pragma RESIDENT ###
+
+Pragma `RESIDENT` marks a type as resident. This represents a request to keep instances of the type in resident memory and thus keeping it from being swapped to secondary storage and from being relocated during garbage collection sweeps.
+
+```antlr
+pragmaRESIDENT := ’<*’ RESIDENT ’*>’ ;
+```
+
+```Modula-2
+TYPE ResBuf = ARRAY 512 OF OCTET <*RESIDENT*>;
 ```
 
 
@@ -590,6 +624,18 @@ pragmaBORROWER := ’<*’ BORROWER ’*>’ ;
 PROCEDURE Length ( VAR s : String <*BORROWER*> ) : CARDINAL; (* returns length, does not pass ownership *)
 ```
 
+
+### Pragma CONTIGUOUS ###
+
+Pragma `CONTIGUOUS` marks a type as contiguous. This represents a request to keep instances of the type in contiguous memory and thus keeping it from being split up into non-contiguous segments.
+
+```antlr
+pragmaCONTIGUOUS := ’<*’ CONTIGUOUS ’*>’ ;
+```
+
+```Modula-2
+TYPE Buffer = ARRAY 512 OF OCTET <*CONTIGUOUS*>;
+```
 
 ### Pragma LOWLATENCY ###
 
