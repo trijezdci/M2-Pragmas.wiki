@@ -430,14 +430,14 @@ pragmaMSG :=
 msgComponent :=
   String | constQualident | '$(' valuePragmaDenoter ')'
 
-.valuePragmaDenoter := ALIGN | ENCODING | ImplDefinedValuePragmaDenoter ;
+.valuePragmaDenoter := ENCODING | MEMALIGN | ImplDefinedValuePragmaDenoter ;
 
 ```
 
 A value pragma is dereferenced by enclosing its pragma denoter in parentheses prefixed by a dollar sign.
 
 ```Modula-2
-<*MSG=INFO : "The current alignment value is ", $(ALIGN)*>
+<*MSG=INFO : "The current memory alignment value is ", $(MEMALIGN)*>
 ```
 
 #### Message Mode INFO ####
@@ -662,37 +662,54 @@ VAR foo : INTEGER <*SINGLEASSIGN*>;
 
 ### Pragma TELL ###
 
-Pragma `TELL` represents a directive for pragma introspection. It may be used to report (a) whether a given pragma is supported and (b) whether a compiler switch is turned on or off.
+Pragma `TELL` is a directive for pragma related introspection. It may be used for symbol inspection, listing all pragmas used to mark a given symbol, or for pragma inspection, testing whether a given pragma is supported and printing the current value of a value pragma.
 
 ```antlr
 pragmaTELL :=
-  "<*" TELL pragmaTestExpr ":"
-  msgMode ( msgText )? "|" msgMode ( msgText )? "*>" ;
+  "<*" TELL ( symbolInspection | pragmaInspection ) ;
 
-pragmaTestExpr :=
-  pragmaDenoter | "?(" pragmaDenoter ")" ;
+.symbolInspection := Qualident ;
+
+pragmaInspection :=
+  ( pragmaTestExpr | pragmaValueExpr ) userDefinedMsg? ;
+  
+.pragmaTestExpr := "?(" pragmaDenoter ")" ;
+
+.pragmaValueExpr := "$(" pragmaDenoter ")" ;
+
+userDefinedMsg := ":" customMsg ( "|" altCustomMsg )?
+
+.customMsg := msgMode msgText? ; /* used if true */
+
+alias altCustomMsg = customMsg ; /* used if false */
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | ARC | CONTIGUOUS | BORROWER | DEPRECATED | DETM | ENCODING |
-  ENDFWD | FFI | FFIDENT | FORWARD | GC | GENERATED | IN | INLINE | LEADBITS |
-  LOWLATENCY | MEMALIGN | MSG | NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS |
-  PRESETS | PRIVATETO | PURE | RELEASE | RESIDENT | RETAIN | SINGLEASSIGN | TELL |
-  TICKET | UNSET | VARIANT | VOLATILE | WEAK | implDefPragmaDenoter ;
+  ABI | ADDR | ALIGN | ARC | BORROWER | CONTIGUOUS | DEPRECATED | DETM |
+  ENCODING | ENDFWD | FFI | FFIDENT | FORWARD | GC | GENERATED | IN |
+  INLINE | LEADBITS | LOWLATENCY | MEMALIGN | MSG | NOINLINE | NORETURN |
+  OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | RELEASE |
+  RESIDENT | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
+  VOLATILE | WEAK | implDefPragmaDenoter ;
 
 msgText :=
   String | constQualident ;
+
+#### Pragma Lookup for a Symbol ####
+
+```Modula-2
+<*TELL Foo.bar*> (* lists all pragmas for field bar of record type foo. *)
 ```
 
-#### Verifying the presence of a pragma ####
+#### Presence Test for a Pragma ####
 
 ```Modula-2
 <*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
 ```
 
-#### Testing a compiler switch pragma ####
+#### Printing a Pragma Value ####
 
 ```Modula-2
-<*TELL JollyM2.UnrollLoops : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
+<*TELL $(JollyM2.UnrollLoops) : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
 ```
 
 
