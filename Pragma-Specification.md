@@ -693,6 +693,7 @@ alias altCustomMsg = customMsg ; /* used if false */
 
 msgText :=
   String | constQualident ;
+```
 
 #### Pragma Lookup for a Symbol ####
 
