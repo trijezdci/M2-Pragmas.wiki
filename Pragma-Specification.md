@@ -700,8 +700,9 @@ pragmaFORWARD := '<*' FORWARD '*>' ;
 ```
 
 ```Modula-2
-<*FORWARD*> TYPE ListNodePtr = POINTER TO ListNode; <*ENDFWD*>
-TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
+<*FORWARD*> PROCEDURE Foo ( bar : Bar ); <*ENDFWD*>
+PROCEDURE Baz ( bar : Bar );
+BEGIN Foo(bar) END;
 ```
 
 
