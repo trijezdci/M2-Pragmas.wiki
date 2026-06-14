@@ -566,11 +566,12 @@ pragmaPRESETS := ’<*’ PRESETS '=' identList ’*>’ ;
 MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
-A pragma file may contain any number of block comments and any number of implementation defined pragmas for compiler settings,
-in any order, but not any other syntax.
+A pragma file may contain any number of block comments, any number of `MSG` and `TELL` pragmas, and any number of implementation defined pragmas for compiler settings, in any order, but not any other syntax.
 
 ```antlr
-pragmaFile := ( blockComment* implDefPragmaBlock* )* ;
+pragmaFile := ( blockComment* externalPragmas* )* ;
+
+externalPragmas := pragmaMSG | pragmaTell | implDefPragmaBlock ;
 
 implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
 ```
