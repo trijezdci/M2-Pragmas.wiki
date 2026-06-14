@@ -666,7 +666,7 @@ Pragma `TELL` is a directive for pragma related introspection. It may be used fo
 
 ```antlr
 pragmaTELL :=
-  "<*" TELL ( symbolInspection | pragmaInspection ) ;
+  "<*" TELL ( symbolInspection | pragmaInspection ) "*>" ;
 
 .symbolInspection := Qualident ;
 
