@@ -698,7 +698,7 @@ msgText :=
 #### Pragma Lookup for a Symbol ####
 
 ```Modula-2
-<*TELL Foo.bar*> (* lists all pragmas for field bar of record type foo. *)
+<*TELL Foo.bar*> (* lists all pragmas for field bar of record type Foo. *)
 ```
 
 #### Presence Test for a Pragma ####
