@@ -63,6 +63,359 @@ The following standard pragmas are defined:
 [`WEAK`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak).
 
 
+### Pragma ABI ###
+An `ABI` pragma may follow the module identifier in the header of an implementation module and establishes the calling
+convention of the specified foreign API, language and its execution environment for the module.
+
+```antlr
+pragmaABI := ’<*’ ABI ’=’ CallingConvention ’*>’ ;
+
+.CallingConvention := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
+```
+
+```Modula-2
+(* Modula-2 implementation of the C stdio library *)
+IMPLEMENTATION MODULE stdio <*ABI="C"*>;
+```
+
+
+### Pragma ADDR ###
+
+Pragma `ADDR` maps a procedure or a global variable to a fixed memory address.
+
+```antlr
+pragmaADDR := ’<*’ ADDR '=' constExpr ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Reset <*ADDR=0x12*>;
+```
+
+
+### Pragma ALIGN ###
+
+Pragma `ALIGN` controls field alignment within records. The alignment is specified in octets and may not be zero.
+
+```antlr
+pragmaALIGN := ’<*’ ALIGN '=' constExpr ’*>’ ;
+```
+
+
+When the pragma is placed at the end of a record header, it has record scope and it determines the default alignment for field definitions without alignment pragmas.
+
+```Modula-2
+TYPE Aligned = RECORD <*ALIGN=2*> (* 16-bit default field alignment *)
+  ...
+END; (* Aligned *)
+```
+
+When the pragma is placed within a field list definition of a record type, it has field list scope and it determines the alignment of the field list.
+
+
+```Modula-2
+TYPE Aligned = RECORD
+  foo, bar : INTEGER <*ALIGN=2*> ; (* 16-bit aligned *)
+  baz, bam : INTEGER <*ALIGN=4*> ; (* 32-bit aligned *)
+END; (* Aligned *)
+```
+
+When the pragma is placed after a field identifier, it has field list item scope and it determines the alignment of the field.
+
+```Modula-2
+TYPE Aligned = RECORD <*ALIGN=4*>
+  foo <*ALIGN=2*>, bar : INTEGER  ; (* foo is 16-bit aligned, bar is 32-bit aligned *)
+  baz, bam <*ALIGN=2*> : INTEGER  ; (* baz is 32-bit aligned, bam is 16-bit aligned *)
+END; (* Aligned *)
+```
+
+
+### Pragma ARC ###
+
+Pragma `ARC` marks a module or a data type as requiring automatic reference counting. The pragma must be placed in both the interface and implementation or both the declaration and definition. A supporting language processor shall use the marking alongside pragmas `OWNER`, `BORROWER`, `RETAIN` and `RELEASE` to inject retain and release procedure calls where necessary in order to facilitate automatic reference counting.
+
+
+```antlr
+pragmaARC := ’<*’ ARC ’*>’ ;
+```
+
+```Modula-2
+INTERFACE MODULE Foobar <*ARC*>;
+```
+
+
+### Pragma BORROWER ###
+
+Pragma `BORROWER` marks a formal parameter, a local variable or a record field as _borrower_ of a reference counted object. This property is also known as a _weak reference_. When used with a formal parameter, it must be present in both the procedure's declaration and definition.  The use of pragmas `OWNER` and `BORROWER` with any given entity is mutually exclusive.
+
+
+```antlr
+pragmaBORROWER := ’<*’ BORROWER ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Length ( VAR s : String <*BORROWER*> ) : CARDINAL; (* returns length, does not pass ownership *)
+```
+
+
+### Pragma CONTIGUOUS ###
+
+Pragma `CONTIGUOUS` marks a type as contiguous. This represents a request to keep instances of the type in contiguous memory and thus keeping it from being split up into non-contiguous segments. A compile time warning shall be emitted if the suggestion is not followed.
+
+
+```antlr
+pragmaCONTIGUOUS := ’<*’ CONTIGUOUS ’*>’ ;
+```
+
+```Modula-2
+TYPE Buffer = ARRAY 512 OF OCTET <*CONTIGUOUS*>;
+```
+
+
+### Pragma DEPRECATED ###
+
+A `DEPRECATED` pragma marks a constant, a variable, a type or a procedure as deprecated. When the identifier of a deprecated entity is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
+
+```antlr
+pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Foo ( bar : Bar ) <*DEPRECATED*>;
+```
+
+
+### Pragma DETM ###
+
+Pragma `DETM` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *deterministic* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *deterministic*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+
+```antlr
+pragmaDETM := ’<*’ DETM ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE foo ( bar : Bar ) : Baz <*DETM*> ; (* will not read but may modify non-local state *)
+```
+
+
+### Pragma ENCODING ###
+
+Pragma `ENCODING` specifies the character encoding of the enclosing source file.
+
+```antlr
+pragmaENCODING := ’<*’ ENCODING '=' ( '"ASCII"' | '"UTF8"' ) ( ':' codePointSampleList )? ’*>’ ;
+
+codePointSampleList := codePointSample ( ',' codePointSample )* ;
+
+codePointSample := quotedCharacterLiteral '=' characterCode ;
+
+alias quotedCharacterLiteral = StringLiteral ;
+
+alias characterCode = NumberLiteral ;
+```
+
+The pragma controls which characters are permitted within quoted literals and comments within the enclosing source file.
+
+| BOM       | Encoding      | Characters Permitted in Quoted Literals and Comments      |
+|-----------|---------------|-----------------------------------------------------------|
+| No BOM    | not specified | only characters permitted by the grammar                  |
+|           | `ASCII`       |                                                           |
+|           | `UTF8`        | additionally any printable character encodable in UTF8    |
+| UTF8 BOM  | not specified | only characters permitted by the grammar                  |
+|           | `ASCII`       |                                                           |
+|           | `UTF8`        | additionally any printable character encodable in UTF8    |
+| Other BOM | mandatory     | Support is implementation defined;                        |
+|           |               | BOM and encoding specifier must match.                    |
+
+An implementation that supports ASCII only, shall recognise encoding specifier `ASCII` and ignore any UTF8 BOM but reject any non-ASCII characters within the source file. An implementation that supports UTF8 shall recognise encoding specifiers `ASCII` and `UTF8`. Support for any other encodings is implementation defined. Only one encoding pragma per source file is permitted.
+
+#### Encoding Verification ####
+
+The encoding specifier may be followed by a comma separated list of arbitrary code point samples. Each sample consists of a quoted character and its respective character code. If samples are chosen wisely, three or four samples will suffice to verify the encoding with near 100% certainty. Such a sample list for UTF8 is given in the example below.
+
+```Modula-2
+<*ENCODING="UTF8" : "é"=0uE9, "€"=0u20AC, "¥"=0uA5, "§"=0uA7*>
+```
+
+If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than eight samples. Excess samples shall be ignored and a warning shall be emitted.
+
+
+### Pragma ENDFWD ###
+
+Pragma `ENDFWD` marks the end of a forward declaration section.
+
+```antlr
+pragmaENDFWD := '<*' ENDFWD '*>' ;
+```
+
+
+### Pragma FFI ###
+An `FFI` pragma may follow the module identifier in the header of an interface module and establishes the calling
+convention of the specified foreign API, language and its execution environment for the module.
+
+```antlr
+pragmaFFI := ’<*’ FFI ’=’ CallingConvention ’*>’ ;
+
+.CallingConvention := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
+```
+
+```Modula-2
+(* Modula-2 interface to the C stdio library *)
+INTERFACE MODULE CStdIO <*FFI="C"*>;
+```
+
+
+### Pragma FFIDENT ###
+
+An `FFIDENT` pragma may follow the identifier of a constant, type, variable, procedure or function definition or
+declaration to map the identifier to the foreign API/ABI identifier specified in the pragma body. This pragma is
+only valid within a module whose module header has been marked with the ABI or FFI pragma.
+
+```antlr
+pragmaFFIDENT := ’<*’ FFIDENT ’=’ ForeignIdentifier ’*>’ ;
+
+alias ForeignIdentifier = QuotedLiteral ;
+```
+
+```Modula-2
+(* Interface to an OpenVMS SMG library routine *)
+PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
+  ( displayID, pasteboardID : INTEGER; row, column : INTEGER ) : CARDINAL;
+```
+
+
+### Pragma FORWARD ###
+
+Pragma `FORWARD` marks the beginning of a forward declaration section. The section is terminated by pragma `ENDFWD`. Ideally, an external preprocessor should be used to automatically insert forward declaration sections into the source code prior to compilation on a single-pass compiler. Such a preprocessor may also be used to remove any forward declaration sections prior to committing source code to a repository. In the event that source code containing one or more forward declaration sections is compiled on a multi-pass compiler, source text between pragmas `FORWARD` and `ENDFWD` may be silently skipped without any further syntax analysis.
+
+```antlr
+pragmaFORWARD := '<*' FORWARD '*>' ;
+```
+
+```Modula-2
+<*FORWARD*> PROCEDURE Foo ( bar : Bar ); <*ENDFWD*>
+PROCEDURE Baz ( bar : Bar );
+BEGIN Foo(bar) END Baz;
+```
+
+
+### Pragma GC ###
+
+Pragma `GC` marks a module as either providing or requiring a garbage collecting memory allocator. The pragma must be placed in both the interface and implementation. If any procedure within a library module marked with the pragma calls an allocator not marked with the pragma, either directly, or indirectly via the Wirthian Macro `NEW` a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+
+```antlr
+pragmaGC := ’<*’ GC ’*>’ ;
+```
+
+```Modula-2
+INTERFACE MODULE Foobar <*GC*>;
+```
+
+
+### Pragma GENERATED ###
+
+Pragma `GENERATED` represents a factory mark embedded within a source file that was generated by a template engine. It is intended to be automatically inserted by the engine that generated the source file. The pragma encodes the name of the template the source file was generated from, and the date and time when it was last generated. An implementation may use the information encoded within the pragma body to avoid unnecessary regeneration of libraries.
+
+```antlr
+pragmaGENERATED := ’<*’ GENERATED FROM template ',' datestamp ',' timestamp ’*>’ ;
+
+template := StdIdent;
+
+datestamp := year '-' month '-' day ;
+
+timestamp := hours ':' minutes ':' seconds '+' timezone ;
+```
+
+```Modula-2
+<*GENERATED FROM AssocArrays, 2024-12-31, 23:59:59+0100*>
+```
+
+
+### Pragma IN ###
+
+Pragma `IN` represents a *promise **not** to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
+body of `p` in every possible runtime scenario, by absence of assignment and by not passing `v` to any `VAR` parameter not marked as an `IN` parameter in a procedure call other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
+
+```antlr
+pragmaIN := ’<*’ IN ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE WriteString ( VAR s : ARRAY OF CHAR <*IN*> );
+```
+
+
+### Pragma INLINE ###
+
+An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
+
+```antlr
+pragmaINLINE := ’<*’ INLINE ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
+```
+
+[*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
+
+
+### Pragma LEADBITS ###
+
+Pragma `LEADBITS` directs the language processor to inserts a specified number of padding bits at the start of a field list sequence within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
+
+```antlr
+pragmaLEADBITS := ’<*’ LEADBITS '=' constExpr ’*>’ ;
+```
+
+```Modula-2
+TYPE Packed = RECORD <*PACKED; LEADBITS=2*>
+  oneBit    : [0..1] OF OCTET; (* 1 bit *)
+  twoBits   : [0..3] OF OCTET; (* 2 bits *)
+  threeBits : [0..7] OF OCTET; (* 3 bits *)
+END; (* Packed *)
+```
+
+
+### Pragma LOWLATENCY ###
+
+Pragma `LOWLATENCY` marks a formal parameter or a local variable as latency critical. It represents a *suggestion* to the language processor to optimise access time for example by mapping the parameter or variable to a processor register. An informational compile time message shall be emitted if the suggestion is not followed.
+
+```antlr
+pragmaLOWLATENCY := ’<*’ LOWLATENCY ’*>’ ;
+```
+
+```Modula-2
+VAR foo : INTEGER <*LOWLATENCY*>;
+```
+
+
+### Pragma MEMALIGN ###
+
+Pragma `ALIGN` controls memory alignment. The alignment is specified in octets and may not be zero.
+
+```antlr
+pragmaMEMALIGN := ’<*’ MEMALIGN '=' constExpr ’*>’ ;
+```
+
+When the pragma is placed within a module header, it has module scope and determines the default memory alignment within the module.
+
+```Modula-2
+INTERFACE MODULE Foolib <*MEMALIGN=8*> ;
+```
+
+When the pragma is placed within a constant definition, it has constant scope and determines the memory alignment of the constant.
+
+```Modula-2
+CONST Table = { 10, 20, 30, 40, 50 } <*MEMALIGN=4*> ;
+```
+
+When the pragma is placed within a type definition, it has type definition scope and it determines the memory alignment of instances of the type.
+
+```Modula-2
+TYPE Buffer = ARRAY 512 OF OCTET <*MEMALIGN=8*> ;
+```
+
+
 ### Pragma MSG ###
 
 Pragma `MSG` represents a directive to emit user defined console messages during compilation. There are four types of messages: informational messages, warnings, error messages and fatal error messages. A message mode selector determines the message type. Console messages consist of a quoted string literal, the value of a compile time constant or value pragma, or a comma separated list of these components. A value pragma is a pragma that represents a compile time setting.
@@ -120,428 +473,6 @@ Message mode selector `FATAL` is used to emit user defined fatal error messages 
 ```
 
 
-### Pragma TELL ###
-
-Pragma `TELL` represents a directive for pragma introspection. It may be used to report (a) whether a given pragma is supported and (b) whether a compiler switch is turned on or off.
-
-```antlr
-pragmaTELL :=
-  "<*" TELL pragmaTestExpr ":"
-  msgMode ( msgText )? "|" msgMode ( msgText )? "*>" ;
-
-pragmaTestExpr :=
-  pragmaDenoter | "?(" pragmaDenoter ")" ;
-
-.pragmaDenoter :=
-  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DETM | ENCODING |
-  ENDFWD | FFI | FFIDENT | FORWARD | GENERATED | IN | INLINE | LEADBITS |
-  LOWLATENCY | MSG | NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS |
-  PRESETS | PRIVATETO | PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL |
-  TICKET | UNSET | VARIANT | VOLATILE | WEAK | implDefPragmaDenoter ;
-
-msgText :=
-  String | constQualident ;
-```
-
-#### Verifying the presence of a pragma ####
-
-```Modula-2
-<*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
-```
-
-#### Testing a compiler switch pragma ####
-
-```Modula-2
-<*TELL JollyM2.UnrollLoops : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
-```
-
-
-### Pragma ENCODING ###
-
-Pragma `ENCODING` specifies the character encoding of the enclosing source file.
-
-```antlr
-pragmaENCODING := ’<*’ ENCODING '=' ( '"ASCII"' | '"UTF8"' ) ( ':' codePointSampleList )? ’*>’ ;
-
-codePointSampleList := codePointSample ( ',' codePointSample )* ;
-
-codePointSample := quotedCharacterLiteral '=' characterCode ;
-
-alias quotedCharacterLiteral = StringLiteral ;
-
-alias characterCode = NumberLiteral ;
-```
-
-The pragma controls which characters are permitted within quoted literals and comments within the enclosing source file.
-
-| BOM       | Encoding      | Characters Permitted in Quoted Literals and Comments      |
-|-----------|---------------|-----------------------------------------------------------|
-| No BOM    | not specified | only characters permitted by the grammar                  |
-|           | `ASCII`       |                                                           |
-|           | `UTF8`        | additionally any printable character encodable in UTF8    |
-| UTF8 BOM  | not specified | only characters permitted by the grammar                  |
-|           | `ASCII`       |                                                           |
-|           | `UTF8`        | additionally any printable character encodable in UTF8    |
-| Other BOM | mandatory     | Support is implementation defined;                        |
-|           |               | BOM and encoding specifier must match.                    |
-
-An implementation that supports ASCII only, shall recognise encoding specifier `ASCII` and ignore any UTF8 BOM but reject any non-ASCII characters within the source file. An implementation that supports UTF8 shall recognise encoding specifiers `ASCII` and `UTF8`. Support for any other encodings is implementation defined. Only one encoding pragma per source file is permitted.
-
-#### Encoding Verification ####
-
-The encoding specifier may be followed by a comma separated list of arbitrary code point samples. Each sample consists of a quoted character and its respective character code. If samples are chosen wisely, three or four samples will suffice to verify the encoding with near 100% certainty. Such a sample list for UTF8 is given in the example below.
-
-```Modula-2
-<*ENCODING="UTF8" : "é"=0uE9, "€"=0u20AC, "¥"=0uA5, "§"=0uA7*>
-```
-
-If a sample list is specified, a verification shall be carried out by matching the quoted literals in the sample list with their respective character codes. Any mismatch shall cause a fatal compilation error and abort. A list shall not contain more than eight samples. Excess samples shall be ignored and a warning shall be emitted.
-
-
-### Pragma VARIANT ###
-
-Pragma `VARIANT` tags a file as specific to one or more user defined variants and sub-variants of the source code. The language processor may use the information to detect mismatches between a variant requested in the invocation and the variant or variants encoded in the pragma. A compile time warning shall be emitted when such a mismatch is encountered. A compiler switch may be provided to promote the warning to an error.
-
-
-```antlr
-pragmaVARIANT := ’<*’ VARIANT '=' identList ’*>’ ;
-```
-
-```Modula-2
-<*VARIANT=iso, posix*>
-```
-
-
-### Pragma GENERATED ###
-
-Pragma `GENERATED` represents a factory mark embedded within a source file that was generated by a template engine. It is intended to be automatically inserted by the engine that generated the source file. The pragma encodes the name of the template the source file was generated from, and the date and time when it was last generated. An implementation may use the information encoded within the pragma body to avoid unnecessary regeneration of libraries.
-
-```antlr
-pragmaGENERATED := ’<*’ GENERATED FROM template ',' datestamp ',' timestamp ’*>’ ;
-
-template := StdIdent;
-
-datestamp := year '-' month '-' day ;
-
-timestamp := hours ':' minutes ':' seconds '+' timezone ;
-```
-
-```Modula-2
-<*GENERATED FROM AssocArrays, 2024-12-31, 23:59:59+0100*>
-```
-
-
-### Pragma TICKET ###
-
-Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma is intended for automatic insertion and removal by a bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
-
-```antlr
-pragmaTICKET := ’<*’ TICKET '#' TicketNumber ( '[' URL ']' )? ’*>’ ;
-
-alias TicketNumber = NumberLiteral ;
-
-.URL := <RFC3986 compliant URL> ;
-```
-
-```Modula-2
-<*TICKET #123 [https://github.com/m2sf/m2c/issues/123] *>;
-```
-
-
-### Pragma DEPRECATED ###
-
-A `DEPRECATED` pragma marks a constant, a variable, a type or a procedure as deprecated. When the identifier of a deprecated entity is used, a compile time warning is issued. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaDEPRECATED := ’<*’ DEPRECATED ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Foo ( bar : Bar ) <*DEPRECATED*>;
-```
-
-
-### Pragma PRESETS ###
-
-The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaPRESETS := ’<*’ PRESETS '=' identList ’*>’ ;
-```
-
-```Modula-2
-MODULE Main; <*PRESETS=common, fooproj*>
-```
-
-A pragma file may contain any number of block comments and any number of implementation defined pragmas for compiler settings,
-in any order, but not any other syntax.
-
-```antlr
-pragmaFile := ( blockComment* implDefPragmaBlock* )* ;
-
-implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
-```
-
-The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
-
-```antlr
-pragmaFileName := basename '.' compilerID '.prag' ;
-```
-
-
-### Pragma UNSET ###
-
-The `UNSET` pragma represents a directive to unset all compiler settings applied by the most recent `PRESETS` pragma. It may be placed anywhere before or after a token in a compilation unit but it may occur only after a corresponding `PRESETS` pragma. A compile time warning shall be emitted if no corresponding `PRESETS` pragma is present. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaUNSET := ’<*’ UNSET ’*>’ ;
-```
-
-```Modula-2
-<*PRESETS=foobar*>
-...
-<*UNSET*>
-```
-
-
-### Pragma PRIVATETO ###
-
-A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaPRIVATETO := ’<*’ PRIVATETO '=' identList ’*>’ ;
-```
-
-```Modula-2
-INTERFACE MODULE Filesys0 <*PRIVATETO=Filesys*>;
-```
-
-
-### Pragma GC ###
-
-Pragma `GC` marks a module as either providing or requiring a garbage collecting memory allocator. The pragma must be placed in both the interface and implementation. If any procedure within a library module marked with the pragma calls an allocator not marked with the pragma, either directly, or indirectly via the Wirthian Macro `NEW` a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaGC := ’<*’ GC ’*>’ ;
-```
-
-```Modula-2
-INTERFACE MODULE Foobar <*GC*>;
-```
-
-
-### Pragma ARC ###
-
-Pragma `ARC` marks a module or a data type as requiring automatic reference counting. The pragma must be placed in both the interface and implementation or both the declaration and definition. A supporting language processor shall use the marking alongside pragmas `OWNER`, `BORROWER`, `RETAIN` and `RELEASE` to inject retain and release procedure calls where necessary in order to facilitate automatic reference counting.
-
-
-```antlr
-pragmaARC := ’<*’ ARC ’*>’ ;
-```
-
-```Modula-2
-INTERFACE MODULE Foobar <*ARC*>;
-```
-
-
-### Pragma MEMALIGN ###
-
-Pragma `ALIGN` controls memory alignment. The alignment is specified in octets and may not be zero.
-
-```antlr
-pragmaMEMALIGN := ’<*’ MEMALIGN '=' constExpr ’*>’ ;
-```
-
-When the pragma is placed within a module header, it has module scope and determines the default memory alignment within the module.
-
-```Modula-2
-INTERFACE MODULE Foolib <*MEMALIGN=8*> ;
-```
-
-When the pragma is placed within a constant definition, it has constant scope and determines the memory alignment of the constant.
-
-```Modula-2
-CONST Table = { 10, 20, 30, 40, 50 } <*MEMALIGN=4*> ;
-```
-
-When the pragma is placed within a type definition, it has type definition scope and it determines the memory alignment of instances of the type.
-
-```Modula-2
-TYPE Buffer = ARRAY 512 OF OCTET <*MEMALIGN=8*> ;
-```
-
-
-### Pragma ALIGN ###
-
-Pragma `ALIGN` controls field alignment within records. The alignment is specified in octets and may not be zero.
-
-```antlr
-pragmaALIGN := ’<*’ ALIGN '=' constExpr ’*>’ ;
-```
-
-
-When the pragma is placed at the end of a record header, it has record scope and it determines the default alignment for field definitions without alignment pragmas.
-
-```Modula-2
-TYPE Aligned = RECORD <*ALIGN=2*> (* 16-bit default field alignment *)
-  ...
-END; (* Aligned *)
-```
-
-When the pragma is placed within a field list definition of a record type, it has field list scope and it determines the alignment of the field list.
-
-
-```Modula-2
-TYPE Aligned = RECORD
-  foo, bar : INTEGER <*ALIGN=2*> ; (* 16-bit aligned *)
-  baz, bam : INTEGER <*ALIGN=4*> ; (* 32-bit aligned *)
-END; (* Aligned *)
-```
-
-When the pragma is placed after a field identifier, it has field list item scope and it determines the alignment of the field.
-
-```Modula-2
-TYPE Aligned = RECORD <*ALIGN=4*>
-  foo <*ALIGN=2*>, bar : INTEGER  ; (* foo is 16-bit aligned, bar is 32-bit aligned *)
-  baz, bam <*ALIGN=2*> : INTEGER  ; (* baz is 32-bit aligned, bam is 16-bit aligned *)
-END; (* Aligned *)
-```
-
-
-### Pragma PACKED ###
-
-Pragma `PACKED` within a record type definition marks the type as packed. When packing is specified, the allocation size of a field of an anonymous subrange of type `OCTET`, `CARDINAL` and `LONGCARD` is reduced to the smallest bit width required to encode its value range. Fields of any other type are aligned on octet boundaries.
-
-```antlr
-pragmaPACKED := ’<*’ PACKED ’*>’ ;
-```
-
-
-### Pragma LEADBITS ###
-
-Pragma `LEADBITS` directs the language processor to inserts a specified number of padding bits at the start of a field list sequence within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
-
-```antlr
-pragmaLEADBITS := ’<*’ LEADBITS '=' constExpr ’*>’ ;
-```
-
-```Modula-2
-TYPE Packed = RECORD <*PACKED; LEADBITS=2*>
-  oneBit    : [0..1] OF OCTET; (* 1 bit *)
-  twoBits   : [0..3] OF OCTET; (* 2 bits *)
-  threeBits : [0..7] OF OCTET; (* 3 bits *)
-END; (* Packed *)
-```
-
-
-### Pragma PADBITS ###
-
-Pragma `PADBITS` directs the language processor to append a specified number of padding bits to one or more fields within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
-
-```antlr
-pragmaPADBITS := ’<*’ PADBITS '=' constExpr ’*>’ ;
-```
-
-```Modula-2
-TYPE Packed = RECORD <*PACKED*>
-  oneBit    : [0..1] OF OCTET <*PADBITS=2*>; (* 1 bit data + 2 bits padding *)
-  twoBits   : [0..3] OF OCTET;               (* 2 bits data, no padding *)
-  threeBits : [0..7] OF OCTET                (* 3 bits data, no padding *)
-END; (* Packed *)
-```
-
-
-### Pragma RETAIN ###
-
-Pragma `RETAIN` marks a procedure as incrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
-
-```antlr
-pragmaRETAIN := ’<*’ RETAIN ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Retain ( s : String ) <*RETAIN*>;
-```
-
-
-### Pragma RESIDENT ###
-
-Pragma `RESIDENT` marks a type as resident. This represents a request to keep instances of the type in resident memory and thus keeping it from being swapped to secondary storage and from being relocated during garbage collection sweeps.
-
-```antlr
-pragmaRESIDENT := ’<*’ RESIDENT ’*>’ ;
-```
-
-```Modula-2
-TYPE ResBuf = ARRAY 512 OF OCTET <*RESIDENT*>;
-```
-
-
-### Pragma RELEASE ###
-
-Pragma `RELEASE` marks a procedure as decrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
-
-```antlr
-pragmaRELEASE := ’<*’ RELEASE ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE Release ( s : String ) <*RELEASE*>;
-```
-
-
-### Pragma PURE ###
-
-Pragma `PURE` marks a function as *pure*. The pragma is placed within the procedure header of both the function declaration and definition. A *pure* function does not cause any side effects and is not impacted by non-local state. Marking a function *pure* thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked *pure*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaPURE := ’<*’ PURE ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-local state *)
-```
-
-### Pragma WEAK ###
-
-Pragma `WEAK` marks a function as *weakly pure*, or in short *weak*. The pragma is placed within the procedure header of both the function declaration and definition. A *weak* function does not cause any side effects but may be impacted by non-local state. Marking a function *weak* thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked *pure* or *weak*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaWEAK := ’<*’ WEAK ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non-local state *)
-```
-
-### Pragma DETM ###
-
-Pragma `DETM` marks a function as *deterministic*. The pragma is placed within the procedure header of both the function declaration and definition. A *deterministic* function may cause side effects but is not impacted by non-local state. Marking a function *deterministic* thus constitutes a promise for the function not to read non-local state, and to only call other functions either marked *pure* or *deterministic*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
-
-```antlr
-pragmaDETM := ’<*’ DETM ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE foo ( bar : Bar ) : Baz <*DETM*> ; (* will not read but may modify non-local state *)
-```
-
-
-### Pragma INLINE ###
-
-An `INLINE` pragma represents a request to inline calls to a procedure so marked, in effect treating it as a macro. The request is a mandate for functions that return a property. Other requests may be declined, but should generally be fulfilled within reason*. When a request is declined, a compile time informational message shall be emitted.
-
-```antlr
-pragmaINLINE := ’<*’ INLINE ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE colour ( point : Point ) : Colour <*INLINE*>;
-```
-
-[*] The implementors of a compiler backend generally know better when to optimise than the users of their product.
-
-
 ### Pragma NOINLINE ###
 
 Pragma `NOINLINE` represents a _mandate_ that a procedure shall **not** be inlined. It must appear both in the procedure's definition and declaration. The use of pragmas `INLINE` and `NOINLINE` with any given procedure is mutually exclusive.
@@ -565,20 +496,6 @@ pragmaNORETURN := ’<*’ NORETURN ’*>’ ;
 
 ```Modula-2
 PROCEDURE RebootSystem <*NORETURN*>;
-```
-
-
-### Pragma IN ###
-
-Pragma `IN` represents a *promise **not** to write* to a formal `VAR` parameter `v` marked by the pragma within in the header of a procedure `p` as an `IN` parameter. The promise is kept if the language processor can prove that `v` is not written to within the
-body of `p` in every possible runtime scenario, by absence of assignment and by not passing `v` to any `VAR` parameter not marked as an `IN` parameter in a procedure call other than via procedure variable. A compile time warning shall be emitted if the promise is not kept. A compiler switch may be provided to promote the warning to an error.
-
-```antlr
-pragmaIN := ’<*’ IN ’*>’ ;
-```
-
-```Modula-2
-PROCEDURE WriteString ( VAR s : ARRAY OF CHAR <*IN*> );
 ```
 
 
@@ -611,55 +528,122 @@ PROCEDURE New ( VAR s : String <*OWNER*> ); (* allocates new String object and p
 ```
 
 
-### Pragma BORROWER ###
+### Pragma PACKED ###
 
-Pragma `BORROWER` marks a formal parameter, a local variable or a record field as _borrower_ of a reference counted object. This property is also known as a _weak reference_. When used with a formal parameter, it must be present in both the procedure's declaration and definition.  The use of pragmas `OWNER` and `BORROWER` with any given entity is mutually exclusive.
-
+Pragma `PACKED` within a record type definition marks the type as packed. When packing is specified, the allocation size of a field of an anonymous subrange of type `OCTET`, `CARDINAL` and `LONGCARD` is reduced to the smallest bit width required to encode its value range. Fields of any other type are aligned on octet boundaries.
 
 ```antlr
-pragmaBORROWER := ’<*’ BORROWER ’*>’ ;
+pragmaPACKED := ’<*’ PACKED ’*>’ ;
+```
+
+
+### Pragma PADBITS ###
+
+Pragma `PADBITS` directs the language processor to append a specified number of padding bits to one or more fields within a record. Permitted values range from one to 256 bits. The pragma is only permitted within packed record type definitions.
+
+```antlr
+pragmaPADBITS := ’<*’ PADBITS '=' constExpr ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE Length ( VAR s : String <*BORROWER*> ) : CARDINAL; (* returns length, does not pass ownership *)
+TYPE Packed = RECORD <*PACKED*>
+  oneBit    : [0..1] OF OCTET <*PADBITS=2*>; (* 1 bit data + 2 bits padding *)
+  twoBits   : [0..3] OF OCTET;               (* 2 bits data, no padding *)
+  threeBits : [0..7] OF OCTET                (* 3 bits data, no padding *)
+END; (* Packed *)
 ```
 
 
-### Pragma CONTIGUOUS ###
+### Pragma PRESETS ###
 
-Pragma `CONTIGUOUS` marks a type as contiguous. This represents a request to keep instances of the type in contiguous memory and thus keeping it from being split up into non-contiguous segments.
+The `PRESETS` pragma represents a directive to read and apply compiler settings from an external pragma file. It may be placed anywhere before or after a token in a compilation unit. The pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if any given pragma file cannot be found. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
-pragmaCONTIGUOUS := ’<*’ CONTIGUOUS ’*>’ ;
+pragmaPRESETS := ’<*’ PRESETS '=' identList ’*>’ ;
 ```
 
 ```Modula-2
-TYPE Buffer = ARRAY 512 OF OCTET <*CONTIGUOUS*>;
+MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
-### Pragma LOWLATENCY ###
-
-Pragma `LOWLATENCY` marks a formal parameter or a local variable as latency critical. It represents a *suggestion* to the language processor to optimise access time for example by mapping the parameter or variable to a processor register. An informational compile time message shall be emitted if the suggestion is not followed.
+A pragma file may contain any number of block comments and any number of implementation defined pragmas for compiler settings,
+in any order, but not any other syntax.
 
 ```antlr
-pragmaLOWLATENCY := ’<*’ LOWLATENCY ’*>’ ;
+pragmaFile := ( blockComment* implDefPragmaBlock* )* ;
+
+implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
+```
+
+The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
+
+```antlr
+pragmaFileName := basename '.' compilerID '.prag' ;
+```
+
+
+### Pragma PRIVATETO ###
+
+A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+
+```antlr
+pragmaPRIVATETO := ’<*’ PRIVATETO '=' identList ’*>’ ;
 ```
 
 ```Modula-2
-VAR foo : INTEGER <*LOWLATENCY*>;
+INTERFACE MODULE Filesys0 <*PRIVATETO=Filesys*>;
 ```
 
 
-### Pragma VOLATILE ###
+### Pragma PURE ###
 
-Pragma `VOLATILE` marks a global variable as volatile. By marking a variable volatile, the author states that its value may change during the lifetime of a program even if no write access can be deduced from source code analysis. An implementation shall neither eliminate any variable so marked, nor shall it emit any unused variable warning for any variable so marked.
+Pragma `PURE` marks a function as *pure*. The pragma is placed within the procedure header of both the function declaration and definition. A *pure* function does not cause any side effects and is not impacted by non-local state. Marking a function *pure* thus constitutes a promise for the function not to read nor modify non-local state, and to only call other functions marked *pure*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
-pragmaVOLATILE := ’<*’ VOLATILE ’*>’ ;
+pragmaPURE := ’<*’ PURE ’*>’ ;
 ```
 
 ```Modula-2
-VAR foo : INTEGER <*VOLATILE*>;
+PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-local state *)
+```
+
+
+### Pragma RELEASE ###
+
+Pragma `RELEASE` marks a procedure as decrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
+
+```antlr
+pragmaRELEASE := ’<*’ RELEASE ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Release ( s : String ) <*RELEASE*>;
+```
+
+
+### Pragma RESIDENT ###
+
+Pragma `RESIDENT` marks a type as resident. This represents a request to keep instances of the type in resident memory and thus keeping it from being swapped to secondary storage and from being relocated during garbage collection sweeps. A compile time warning shall be emitted if the suggestion is not followed.
+
+```antlr
+pragmaRESIDENT := ’<*’ RESIDENT ’*>’ ;
+```
+
+```Modula-2
+TYPE ResBuf = ARRAY 512 OF OCTET <*RESIDENT*>;
+```
+
+
+### Pragma RETAIN ###
+
+Pragma `RETAIN` marks a procedure as incrementing the reference count for the type of its argument. It must appear both in the procedure's definition and declaration. The use of pragmas `RETAIN` and `RELEASE` with any given procedure is mutually exclusive.
+
+```antlr
+pragmaRETAIN := ’<*’ RETAIN ’*>’ ;
+```
+
+```Modula-2
+PROCEDURE Retain ( s : String ) <*RETAIN*>;
 ```
 
 
@@ -676,90 +660,111 @@ VAR foo : INTEGER <*SINGLEASSIGN*>;
 ```
 
 
-### Pragma ADDR ###
+### Pragma TELL ###
 
-Pragma `ADDR` maps a procedure or a global variable to a fixed memory address.
+Pragma `TELL` represents a directive for pragma introspection. It may be used to report (a) whether a given pragma is supported and (b) whether a compiler switch is turned on or off.
 
 ```antlr
-pragmaADDR := ’<*’ ADDR '=' constExpr ’*>’ ;
+pragmaTELL :=
+  "<*" TELL pragmaTestExpr ":"
+  msgMode ( msgText )? "|" msgMode ( msgText )? "*>" ;
+
+pragmaTestExpr :=
+  pragmaDenoter | "?(" pragmaDenoter ")" ;
+
+.pragmaDenoter :=
+  ABI | ADDR | ALIGN | ARC | CONTIGUOUS | BORROWER | DEPRECATED | DETM | ENCODING |
+  ENDFWD | FFI | FFIDENT | FORWARD | GC | GENERATED | IN | INLINE | LEADBITS |
+  LOWLATENCY | MEMALIGN | MSG | NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS |
+  PRESETS | PRIVATETO | PURE | RELEASE | RESIDENT | RETAIN | SINGLEASSIGN | TELL |
+  TICKET | UNSET | VARIANT | VOLATILE | WEAK | implDefPragmaDenoter ;
+
+msgText :=
+  String | constQualident ;
+```
+
+#### Verifying the presence of a pragma ####
+
+```Modula-2
+<*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
+```
+
+#### Testing a compiler switch pragma ####
+
+```Modula-2
+<*TELL JollyM2.UnrollLoops : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
+```
+
+
+### Pragma VARIANT ###
+
+Pragma `VARIANT` tags a file as specific to one or more user defined variants and sub-variants of the source code. The language processor may use the information to detect mismatches between a variant requested in the invocation and the variant or variants encoded in the pragma. A compile time warning shall be emitted when such a mismatch is encountered. A compiler switch may be provided to promote the warning to an error.
+
+
+```antlr
+pragmaVARIANT := ’<*’ VARIANT '=' identList ’*>’ ;
 ```
 
 ```Modula-2
-PROCEDURE Reset <*ADDR=0x12*>;
+<*VARIANT=iso, posix*>
 ```
 
 
-### Pragma ABI ###
-An `ABI` pragma may follow the module identifier in the header of an implementation module and establishes the calling
-convention of the specified foreign API, language and its execution environment for the module.
+### Pragma TICKET ###
+
+Pragma `TICKET` represents a reference to an unresolved issue in a bug tracking system. It encodes the ticket number of the unresolved issue. The pragma is intended for automatic insertion and removal by a bug tracking system. An implementation shall emit a warning for every ticket reference found. The warning should emit the ticket number. A compiler switch may be provided to demote the warning to an informational message or to silence the warning altogether.
 
 ```antlr
-pragmaABI := ’<*’ ABI ’=’ ForeignABISpecifier ’*>’ ;
+pragmaTICKET := ’<*’ TICKET '#' TicketNumber ( '[' URL ']' )? ’*>’ ;
 
-ForeignABISpecifier := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
+alias TicketNumber = NumberLiteral ;
+
+.URL := <RFC3986 compliant URL> ;
 ```
 
 ```Modula-2
-(* Modula-2 implementation of the C stdio library *)
-IMPLEMENTATION MODULE stdio <*ABI="C"*>;
+<*TICKET #123 [https://github.com/m2sf/m2c/issues/123] *>;
 ```
 
-### Pragma FFI ###
-An `FFI` pragma may follow the module identifier in the header of an interface module and establishes the calling
-convention of the specified foreign API, language and its execution environment for the module.
+
+### Pragma UNSET ###
+
+The `UNSET` pragma represents a directive to unset all compiler settings applied by the most recent `PRESETS` pragma. It may be placed anywhere before or after a token in a compilation unit but it may occur only after a corresponding `PRESETS` pragma. A compile time warning shall be emitted if no corresponding `PRESETS` pragma is present. A compiler switch may be provided to promote the warning to an error.
 
 ```antlr
-pragmaFFI := ’<*’ FFI ’=’ ForeignAPISpecifier ’*>’ ;
-
-ForeignAPISpecifier := ’"C"’ | ’"CLR"’ | ’"JVM"’ ;
+pragmaUNSET := ’<*’ UNSET ’*>’ ;
 ```
 
 ```Modula-2
-(* Modula-2 interface to the C stdio library *)
-INTERFACE MODULE CStdIO <*FFI="C"*>;
+<*PRESETS=foobar*>
+...
+<*UNSET*>
 ```
 
 
-### Pragma FFIDENT ###
+### Pragma VOLATILE ###
 
-An `FFIDENT` pragma may follow the identifier of a constant, type, variable, procedure or function definition or
-declaration to map the identifier to the foreign API/ABI identifier specified in the pragma body. This pragma is
-only valid within a module whose module header has been marked with the ABI or FFI pragma.
+Pragma `VOLATILE` marks a global variable as volatile. By marking a variable volatile, the author states that its value may change during the lifetime of a program even if no write access can be deduced from source code analysis. An implementation shall neither eliminate any variable so marked, nor shall it emit any unused variable warning for any variable so marked.
 
 ```antlr
-pragmaFFIDENT := ’<*’ FFIDENT ’=’ ForeignIdentifier ’*>’ ;
-
-alias ForeignIdentifier = QuotedLiteral ;
+pragmaVOLATILE := ’<*’ VOLATILE ’*>’ ;
 ```
 
 ```Modula-2
-(* Interface to an OpenVMS SMG library routine *)
-PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
-  ( displayID, pasteboardID : INTEGER; row, column : INTEGER ) : CARDINAL;
+VAR foo : INTEGER <*VOLATILE*>;
 ```
 
 
-### Pragma FORWARD ###
+### Pragma WEAK ###
 
-Pragma `FORWARD` marks the beginning of a forward declaration section. The section is terminated by pragma `ENDFWD`. Ideally, an external preprocessor should be used to automatically insert forward declaration sections into the source code prior to compilation on a single-pass compiler. Such a preprocessor may also be used to remove any forward declaration sections prior to committing source code to a repository. In the event that source code containing one or more forward declaration sections is compiled on a multi-pass compiler, source text between pragmas `FORWARD` and `ENDFWD` may be silently skipped without any further syntax analysis.
+Pragma `WEAK` marks a function as *weakly pure*, or in short *weak*. The pragma is placed within the procedure header of both the function declaration and definition. A *weak* function does not cause any side effects but may be impacted by non-local state. Marking a function *weak* thus constitutes a promise for the function not to modify non-local state, and to only call other functions either marked *pure* or *weak*. If the promise is not kept, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
 
 ```antlr
-pragmaFORWARD := '<*' FORWARD '*>' ;
+pragmaWEAK := ’<*’ WEAK ’*>’ ;
 ```
 
 ```Modula-2
-<*FORWARD*> PROCEDURE Foo ( bar : Bar ); <*ENDFWD*>
-PROCEDURE Baz ( bar : Bar );
-BEGIN Foo(bar) END Baz;
-```
-
-
-### Pragma ENDFWD ###
-
-Pragma `ENDFWD` marks the end of a forward declaration section.
-
-```antlr
-pragmaENDFWD := '<*' ENDFWD '*>' ;
+PROCEDURE foo ( bar : Bar ) : Baz <*WEAK*> ; (* may read but will not modify non-local state *)
 ```
 
 
