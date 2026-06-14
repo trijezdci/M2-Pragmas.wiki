@@ -662,7 +662,7 @@ VAR foo : INTEGER <*SINGLEASSIGN*>;
 
 ### Pragma TELL ###
 
-Pragma `TELL` is a directive for pragma related introspection. It may be used for symbol inspection, listing all pragmas used to mark a given symbol, or for pragma inspection, testing whether a given pragma is supported and printing the current value of a value pragma.
+Pragma `TELL` is a directive for pragma related introspection. It may be used for symbol inspection, listing all pragmas used to mark a given symbol, or for pragma inspection, testing whether a given pragma is supported and printing the current value of a value pragma to the console.
 
 ```antlr
 pragmaTELL :=
@@ -701,13 +701,13 @@ msgText :=
 <*TELL Foo.bar*> (* lists all pragmas for field bar of record type Foo. *)
 ```
 
-#### Presence Test for a Pragma ####
+#### Testing the Presence of a Pragma ####
 
 ```Modula-2
 <*TELL ?(ADDR) : INFO "Pragma ADDR is supported." | FATAL "Pragma ADDR is not supported."*>
 ```
 
-#### Printing a Pragma Value ####
+#### Printing the value of a Value Pragma ####
 
 ```Modula-2
 <*TELL $(JollyM2.UnrollLoops) : INFO "Loop unrolling is ON." | WARN "Loop unrolling is OFF."*>
