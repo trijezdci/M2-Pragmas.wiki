@@ -24,6 +24,7 @@ The following standard pragmas are defined:
 [`MSG`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-msg),
 [`TELL`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
 [`ENCODING`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
+[`ENDFWD`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-endfwd),
 [`VARIANT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-variant),
 [`GENERATED`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-generated),
 [`TICKET`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ticket),
@@ -129,12 +130,11 @@ pragmaTestExpr :=
   pragmaDenoter | "?(" pragmaDenoter ")" ;
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DETM | ENCODING | FFI |
-  FFIDENT | FORWARD | GENERATED | IN | INLINE | LEADBITS | LOWLATENCY | MSG |
-  NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO |
-  PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
-  VOLATILE | WEAK | implDefPragmaDenoter
-  ;
+  ABI | ADDR | ALIGN | ARC | BORROWER | DEPRECATED | DETM | ENCODING |
+  ENDFWD | FFI | FFIDENT | FORWARD | GENERATED | IN | INLINE | LEADBITS |
+  LOWLATENCY | MSG | NOINLINE | NORETURN | OUT | OWNER | PACKED | PADBITS |
+  PRESETS | PRIVATETO | PURE | RELEASE | RETAIN | SINGLEASSIGN | TELL |
+  TICKET | UNSET | VARIANT | VOLATILE | WEAK | implDefPragmaDenoter ;
 
 msgText :=
   String | constQualident ;
@@ -693,16 +693,24 @@ PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
 
 ### Pragma FORWARD ###
 
-Pragma `FORWARD` represents a forward declaration of an identifier. It may be placed anywhere type or procedure declarations
-are legal. The pragma is intended for automatic insertion by a preprocessor prior to compilation on a single-pass compiler and should be the only such means in single-pass compilers to handle forward references. Only type and procedure identifiers may be forward declared. In the event that such a preprocessed source file is compiled on a multi-pass compiler, any occurrences of the pragma shall be silently ignored without any further analysis of the pragma body.
+Pragma `FORWARD` marks the beginning of a forward declaration section. The section is terminated by pragma `ENDFWD`. Ideally, an external preprocessor should be used to automatically insert forward declaration sections into the source code prior to compilation on a single-pass compiler. Such a preprocessor may also be used to remove any forward declaration sections prior to committing source code to a repository. In the event that source code containing one or more forward declaration sections is compiled on a multi-pass compiler, source text between pragmas `FORWARD` and `ENDFWD` may be silently skipped without any further syntax analysis.
+
 ```antlr
-pragmaFORWARD := '<*' FORWARD identList '*>' ;
+pragmaFORWARD := '<*' FORWARD '*>' ;
 ```
 
 ```Modula-2
-<*FORWARD ListNode*>
-TYPE ListNodePtr = POINTER TO ListNode;
+<*FORWARD*> TYPE ListNodePtr = POINTER TO ListNode; <*ENDFWD*>
 TYPE ListNode = RECORD data : Foo; nextNode : ListNodePtr END;
+```
+
+
+### Pragma ENDFWD ###
+
+Pragma `ENDFWD` marks the end of a forward declaration section.
+
+```antlr
+pragmaENDFWD := '<*' ENDFWD '*>' ;
 ```
 
 
