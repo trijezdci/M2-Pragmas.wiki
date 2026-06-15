@@ -1,3 +1,48 @@
+## Terminology
+
+### Pragma Block
+
+The largest unit of composition for pragmas is the _pragma block_.
+A _pragma block_ consists of an opening and closing delimiter and a _pragma body_.
+
+```antlr
+pragmaBlock := '<*' pragmaBody '*>' ;
+```
+
+### Pragma Body
+
+The _pragma body_ consists of one or more _pragma clauses_. There are three categories: standalone clauses, combinable clauses and implementation defined clauses.
+
+```antlr
+pragmaBody := standalonePragmaClause | pragmaClauseSeq | implDefPragmaClause ;
+```
+
+### Pragma Clause
+
+A _pragma clause_ is the smallest unit of composition for pragmas. It consists of one or more tokens that encode the pragma's semantic information.
+
+## Pragma Grouping
+
+### Standalone Pragmas
+
+A pragma clause that may not be placed together with other clauses in a single pragma block is called a _standalone pragma clause_. Standalone pragma clauses are:
+
+ENCODING, ENDFWD, FORWARD, GENERATED, MSG, PRESETS, TELL, TICKET, UNSET and VARIANT.
+
+
+### Multi-Clause Pragmas
+
+A pragma clause that may be placed together with other clauses in a single pragma block is called a _combinable pragma clause_. Combinable pragma clauses are:
+
+ABI, ADDR, ALIGN, ARC, BORROWER, CONTIGUOUS, DEPRECATED, DETM, FFI, FFIDENT, GC, IN, INLINE, LEADBITS, LOWLATENCY, MEMALIGN, NOINLINE, NORETURN, OUT, OWNER, PACKED, PADBITS, PRIVATETO, PURE, RELEASE, RESIDENT, RETAIN, SINGLEASSIGN, VOLATILE and WEAK.
+
+
+### Adjacent Pragma Blocks
+
+...
+
+## Pragma Placement By Scope
+
 ### File Scope
 
 Pragmas with [file scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#file-scope) may be placed strictly in order
