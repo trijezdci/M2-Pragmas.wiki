@@ -13,3 +13,6 @@ This document represents a common portable pragma specification for Wirthian lan
 
 ### Pragma Grammar ###
 [Pragma Grammar](https://github.com/trijezdci/M2-Pragmas/blob/main/grammar/pragma-grammar.gll)
+
+### Syntax Diagrams ###
+[Syntax Diagrams](https://github.com/trijezdci/M2-Pragmas/blob/main/grammar/Syntax-Diagrams)
