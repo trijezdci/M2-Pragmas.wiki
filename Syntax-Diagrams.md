@@ -127,6 +127,33 @@
 ### pragmaClauseTELL
 ![pragmaClauseTELL](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTELL.png)
 
+### symbolInspection
+![symbolInspection](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/symbolInspection.png)
+
+### pragmaInspection
+![pragmaInspection](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaInspection.png)
+
+### pragmaTestExpr
+![pragmaTestExpr](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaTestExpr.png)
+
+### pragmaValueExpr
+![pragmaValueExpr](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaValueExpr.png)
+
+### userDefinedMsg
+![userDefinedMsg](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/userDefinedMsg.png)
+
+### customMsg
+![customMsg](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/customMsg.png)
+
+### msgText
+![msgText](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/msgText.png)
+
+### altCustomMsg
+![altCustomMsg](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/altCustomMsg.png)
+
+### pragmaDenoter
+![pragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaDenoter.png)
+
 ### pragmaClauseTICKET
 ![pragmaClauseTICKET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTICKET.png)
 
