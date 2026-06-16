@@ -1,5 +1,5 @@
 ### pragmaBlock
-![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
+![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.144dpi.png)
 
 ### altPragmaBlock
 ![altPragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/altPragmaBlock.png)
@@ -15,3 +15,117 @@
 
 ### combinablePragmaClause
 ![combinablePragmaClause](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/combinablePragmaClause.png)
+
+### pragmaClauseABI
+![pragmaClauseABI](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseABI.png)
+
+### pragmaClauseADDR
+![pragmaClauseADDR](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseADDR.png)
+
+### pragmaClauseALIGN
+![pragmaClauseALIGN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseALIGN.png)
+
+### pragmaClauseARC
+![pragmaClauseARC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseARC.png)
+
+### pragmaClauseBORROWER
+![pragmaClauseBORROWER](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseBORROWER.png)
+
+### pragmaClauseCONTIGUOUS
+![pragmaClauseCONTIGUOUS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseCONTIGUOUS.png)
+
+### pragmaClauseDEPRECATED
+![pragmaClauseDEPRECATED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseDEPRECATED.png)
+
+### pragmaClauseDETM
+![pragmaClauseDETM](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseDETM.png)
+
+### pragmaClauseENCODING
+![pragmaClauseENCODING](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseENCODING.png)
+
+### pragmaClauseFFI
+![pragmaClauseFFI](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFFI.png)
+
+### pragmaClauseFFIDENT
+![pragmaClauseFFIDENT](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFFIDENT.png)
+
+### pragmaClauseFORWARD
+![pragmaClauseFORWARD](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFORWARD.png)
+
+### pragmaClauseGC
+![pragmaClauseGC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseGC.png)
+
+### pragmaClauseGENERATED
+![pragmaClauseGENERATED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseGENERATED.png)
+
+### pragmaClauseIN
+![pragmaClauseIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseIN.png)
+
+### pragmaClauseINLINE
+![pragmaClauseINLINE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseINLINE.png)
+
+### pragmaClauseLEADBITS
+![pragmaClauseLEADBITS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseLEADBITS.png)
+
+### pragmaClauseMEMALIGN
+![pragmaClauseMEMALIGN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseMEMALIGN.png)
+
+### pragmaClauseMSG
+![pragmaClauseMSG](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseMSG.png)
+
+### pragmaClauseNOINLINE
+![pragmaClauseNOINLINE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseNOINLINE.png)
+
+### pragmaClauseNORETURN
+![pragmaClauseNORETURN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseNORETURN.png)
+
+### pragmaClauseOUT
+![pragmaClauseOUT](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseOUT.png)
+
+### pragmaClauseOWNER
+![pragmaClauseOWNER](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseOWNER.png)
+
+### pragmaClausePACKED
+![pragmaClausePACKED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePACKED.png)
+
+### pragmaClausePADBITS
+![pragmaClausePADBITS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePADBITS.png)
+
+### pragmaClausePRESETS
+![pragmaClausePRESETS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePRESETS.png)
+
+### pragmaClausePRIVATETO
+![pragmaClausePRIVATETO](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePRIVATETO.png)
+
+### pragmaClausePURE
+![pragmaClausePURE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePURE.png)
+
+### pragmaClauseRELEASE
+![pragmaClauseRELEASE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRELEASE.png)
+
+### pragmaClauseRESIDENT
+![pragmaClauseRESIDENT](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRESIDENT.png)
+
+### pragmaClauseRETAIN
+![pragmaClauseRETAIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRETAIN.png)
+
+### pragmaClauseSINGLEASSIGN
+![pragmaClauseSINGLEASSIGN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseSINGLEASSIGN.png)
+
+### pragmaClauseTELL
+![pragmaClauseTELL](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTELL.png)
+
+### pragmaClauseTICKET
+![pragmaClauseTICKET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTICKET.png)
+
+### pragmaClauseUNSET
+![pragmaClauseUNSET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseUNSET.png)
+
+### pragmaClauseVARIANT
+![pragmaClauseVARIANT](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseVARIANT.png)
+
+### pragmaClauseVOLATILE
+![pragmaClauseVOLATILE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseVOLATILE.png)
+
+### pragmaClauseWEAK
+![pragmaClauseWEAK](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseWEAK.png)
