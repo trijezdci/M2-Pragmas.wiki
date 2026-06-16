@@ -79,6 +79,12 @@
 ### pragmaClauseMSG
 ![pragmaClauseMSG](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseMSG.png)
 
+### msgMode
+![msgMode](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/msgMode.png)
+
+### msgComponent
+![msgComponent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/msgComponent.png)
+
 ### pragmaClauseNOINLINE
 ![pragmaClauseNOINLINE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseNOINLINE.png)
 
