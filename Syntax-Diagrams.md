@@ -43,6 +43,12 @@
 ### pragmaClauseENCODING
 ![pragmaClauseENCODING](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseENCODING.png)
 
+### codePointSampleList
+![codePointSampleList](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/codePointSampleList.png)
+
+### codePointSample
+![codePointSample](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/codePointSample.png)
+
 ### pragmaClauseFFI
 ![pragmaClauseFFI](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFFI.png)
 
