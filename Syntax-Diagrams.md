@@ -157,6 +157,8 @@
 ### pragmaClauseTICKET
 ![pragmaClauseTICKET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTICKET.png)
 
+TicketURL &mdash; RFC3986 compliant URL
+
 ### TicketNumber
 ![TicketNumber](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/TicketNumber.png)
 
