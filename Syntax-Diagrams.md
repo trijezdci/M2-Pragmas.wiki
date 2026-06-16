@@ -85,6 +85,9 @@
 ### msgComponent
 ![msgComponent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/msgComponent.png)
 
+### valuePragmaDenoter
+![valuePragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/valuePragmaDenoter.png)
+
 ### pragmaClauseNOINLINE
 ![pragmaClauseNOINLINE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseNOINLINE.png)
 
