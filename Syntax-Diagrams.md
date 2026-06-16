@@ -1,5 +1,5 @@
 ### pragmaBlock
-![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.144dpi.png)
+![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
 
 ### altPragmaBlock
 ![altPragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/altPragmaBlock.png)
