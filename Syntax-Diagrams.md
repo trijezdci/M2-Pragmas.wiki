@@ -1,3 +1,5 @@
+# Non-Terminal Symbols
+
 ### pragmaBlock
 ![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
 
@@ -198,13 +200,14 @@ TicketURL &mdash; RFC3986 compliant URL
 ### implDefPragmaClause
 ![implDefPragmaClause](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaClause.png)
 
-### implPrefix
-![implPrefix](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implPrefix.png)
-
 ### implDefPragmaDenoter
 ![implDefPragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaDenoter.png)
 
-## Terminal Symbols
+### implPrefix
+![implPrefix](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implPrefix.png)
+
+
+# Terminal Symbols
 
 ### StdIdent
 ![StdIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/StdIdent.png)
