@@ -121,6 +121,9 @@
 ### pragmaClausePRESETS
 ![pragmaClausePRESETS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePRESETS.png)
 
+### identList
+![identList](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/identList.png)
+
 ### pragmaClausePRIVATETO
 ![pragmaClausePRIVATETO](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePRIVATETO.png)
 
