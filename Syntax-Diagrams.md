@@ -64,6 +64,15 @@
 ### pragmaClauseGENERATED
 ![pragmaClauseGENERATED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseGENERATED.png)
 
+### template
+![template](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/template.png)
+
+### dateStamp
+![dateStamp](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/dateStamp.png)
+
+### timeStamp
+![timeStamp](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/timeStamp.png)
+
 ### pragmaClauseIN
 ![pragmaClauseIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseIN.png)
 
