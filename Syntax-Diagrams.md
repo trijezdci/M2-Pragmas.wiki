@@ -97,6 +97,9 @@
 ### constQualident
 ![constQualident](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/constQualident.png)
 
+### qualident
+![qualident](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/qualident.png)
+
 ### valuePragmaDenoter
 ![valuePragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/valuePragmaDenoter.png)
 
