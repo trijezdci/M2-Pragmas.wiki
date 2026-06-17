@@ -194,3 +194,27 @@ TicketURL &mdash; RFC3986 compliant URL
 
 ### implDefPragmaDenoter
 ![implDefPragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaDenoter.png)
+
+## Terminal Symbols
+
+### StdIdent
+![StdIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/StdIdent.png)
+
+### LetterOrDigit
+![LetterOrDigit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LetterOrDigit.png)
+
+### ImplDomIdent
+![ImplDomIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/ImplDomIdent.png)
+
+### LowerCaseIdent
+![LowerCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LowerCaseIdent.png)
+
+### LowerCaseLetterOrDigit
+![LowerCaseLetterOrDigit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LowerCaseLetterOrDigit.png)
+
+### CamelCaseIdentTail
+![CamelCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CamelCaseIdentTail.png)
+
+### SnakeCaseIdentTail
+![SnakeCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SnakeCaseIdentTail.png)
+
