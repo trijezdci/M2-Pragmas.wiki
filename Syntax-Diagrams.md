@@ -185,3 +185,12 @@ TicketURL &mdash; RFC3986 compliant URL
 
 ### pragmaClauseWEAK
 ![pragmaClauseWEAK](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseWEAK.png)
+
+### implDefPragmaClause
+![implDefPragmaClause](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaClause.png)
+
+### implPrefix
+![implPrefix](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implPrefix.png)
+
+### implDefPragmaDenoter
+![implDefPragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaDenoter.png)
