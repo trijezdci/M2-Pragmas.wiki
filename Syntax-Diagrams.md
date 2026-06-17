@@ -94,6 +94,9 @@
 ### msgComponent
 ![msgComponent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/msgComponent.png)
 
+### constQualident
+![constQualident](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/constQualident.png)
+
 ### valuePragmaDenoter
 ![valuePragmaDenoter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/valuePragmaDenoter.png)
 
