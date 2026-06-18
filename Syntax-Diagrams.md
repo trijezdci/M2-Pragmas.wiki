@@ -280,3 +280,16 @@ TicketURL &mdash; RFC3986 compliant URL
 
 ### EscapedCharacter
 ![EscapedCharacter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EscapedCharacter.png)
+
+### Space
+```modula-2
+CONST Space = CHR(32);
+```
+
+### NonAlphaNumQuotable
+```modula-2
+CONST NonAlphaNumQuotable =
+  { "!", "#", "$", "%", "&", "(", ")", "*", "+", ",",
+    "-", ".", "/", ":", ";", "<", "=", ">", "?", "@",
+    "[", "]", "^", "_", "`", "{", "}", "|", "~" };
+```
