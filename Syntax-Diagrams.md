@@ -233,3 +233,20 @@ TicketURL &mdash; RFC3986 compliant URL
 ### SnakeCaseIdentTail
 ![SnakeCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SnakeCaseIdentTail.png)
 
+### NumberLiteral
+![NumberLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/NumberLiteral.png)
+
+### Digit
+![Digit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Digit.png)
+
+### AddressLiteral
+![AddressLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/AddressLiteral.png)
+
+### Base16DigitSeq
+![Base16DigitSeq](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Base16DigitSeq.png)
+
+### DigitOrAtoF
+![DigitOrAtoF](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/DigitOrAtoF.png)
+
+### CharacterCode
+![CharacterCode](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CharacterCode.png)
