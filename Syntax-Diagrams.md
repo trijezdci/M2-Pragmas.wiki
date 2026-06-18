@@ -250,3 +250,12 @@ TicketURL &mdash; RFC3986 compliant URL
 
 ### CharacterCode
 ![CharacterCode](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CharacterCode.png)
+
+### StringLiteral
+![StringLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/StringLiteral.png)
+
+### SingleQuotedString
+![SingleQuotedString](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SingleQuotedString.png)
+
+### DoubleQuotedString
+![DoubleQuotedString](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/DoubleQuotedString.png)
