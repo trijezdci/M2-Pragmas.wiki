@@ -1,5 +1,7 @@
 # Non-Terminal Symbols
 
+## Pragma Blocks
+
 ### pragmaBlock
 ![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
 
@@ -17,6 +19,8 @@
 
 ### combinablePragmaClause
 ![combinablePragmaClause](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/combinablePragmaClause.png)
+
+## Pragma Clauses
 
 ### pragmaClauseABI
 ![pragmaClauseABI](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseABI.png)
@@ -197,6 +201,8 @@ TicketURL &mdash; RFC3986 compliant URL
 ### pragmaClauseWEAK
 ![pragmaClauseWEAK](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseWEAK.png)
 
+## Implementation Defined Pragmas
+
 ### implDefPragmaClause
 ![implDefPragmaClause](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaClause.png)
 
@@ -211,6 +217,8 @@ TicketURL &mdash; RFC3986 compliant URL
 
 
 # Terminal Symbols
+
+## Identifiers
 
 ### StdIdent
 ![StdIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/StdIdent.png)
@@ -233,6 +241,8 @@ TicketURL &mdash; RFC3986 compliant URL
 ### SnakeCaseIdentTail
 ![SnakeCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SnakeCaseIdentTail.png)
 
+## Numeric Literals
+
 ### NumberLiteral
 ![NumberLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/NumberLiteral.png)
 
@@ -250,6 +260,8 @@ TicketURL &mdash; RFC3986 compliant URL
 
 ### CharacterCode
 ![CharacterCode](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CharacterCode.png)
+
+## Character Strings
 
 ### StringLiteral
 ![StringLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/StringLiteral.png)
