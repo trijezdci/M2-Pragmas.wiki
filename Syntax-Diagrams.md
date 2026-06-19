@@ -184,6 +184,8 @@
 ### pragmaClauseTICKET
 ![pragmaClauseTICKET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTICKET.png)
 
+### TicketURL
+
 TicketURL &mdash; RFC3986 compliant URL
 
 ### TicketNumber
@@ -293,6 +295,11 @@ CONST NonAlphaNumQuotable =
     "-", ".", "/", ":", ";", "<", "=", ">", "?", "@",
     "[", "]", "^", "_", "`", "{", "}", "|", "~" };
 ```
+
+### extUnicodCharacter
+
+extUnicodCharacter &mdash; Unicode characters with code points above `U+009F`
+
 
 ## Ignore Symbols
 
