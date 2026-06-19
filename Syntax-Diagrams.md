@@ -280,12 +280,12 @@ RFC3986 compliant URL
 ### Letter
 ![Letter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Letter.png)
 
-### EscapedCharacter
-![EscapedCharacter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EscapedCharacter.png)
-
 ### Space
 
 ASCII/ISO646 Character with code point `U+0020`
+
+### EscapedCharacter
+![EscapedCharacter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EscapedCharacter.png)
 
 ### NonAlphaNumQuotable
 `"!"`, `"#"`, `"$"`, `"%"`, `"&"`, `"("`, `")"`, `"*"`, `"+"`, `","`,<br>
