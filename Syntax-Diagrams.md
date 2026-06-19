@@ -288,13 +288,13 @@ RFC3986 compliant URL
 ASCII/ISO646 Character with code point `U+0020`
 
 ### NonAlphaNumQuotable
-`"!"`, `"#"`, `"$"`, `"%"`, `"&"`, `"("`, `")"`, `"*"`, `"+"`, `","`,
-`"-"`, `"."`, `"/"`, `":"`, `";"`, `"<"`, `"="`, `">"`, `"?"`, `"@"`,
-`"["`, `"]"`, `"^"`, `"_"`, `"`"`, `"{"`, `"}"`, `"|"`, `"~"` };
+`"!"`, `"#"`, `"$"`, `"%"`, `"&"`, `"("`, `")"`, `"*"`, `"+"`, `","`,<br>
+`"-"`, `"."`, `"/"`, `":"`, `";"`, `"<"`, `"="`, `">"`, `"?"`, `"@"`,<br>
+`"["`, `"]"`, `"^"`, `"_"`, ``"`"``, `"{"`, `"}"`, `"|"`, `"~"`
 
 ### ExtUnicodeCharacter
 
-ExtUnicodeCharacter &mdash; Unicode characters with code points above `U+009F`
+Unicode characters with code points above `U+009F`
 
 
 ## Ignore Symbols
@@ -304,15 +304,16 @@ ExtUnicodeCharacter &mdash; Unicode characters with code points above `U+009F`
 
 ### Tabulator
 
-ASCII_TAB &mdash; ASCII/ISO646 Control character with code point `U+09`
+ASCII/ISO646 Control character with code point `U+09`
 
 ### EndOfLine
 ![EndOfLine](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EndOfLine.png)
 
-ASCII_LF &mdash; ASCII/ISO646 Control character with code point `U+0D`
+### CR
+ASCII/ISO646 Control character with code point `U+0D`
 
 ### LF
 
-ASCII_LF &mdash; ASCII/ISO646 Control character with code point `U+0A`
+ASCII/ISO646 Control character with code point `U+0A`
 
 
