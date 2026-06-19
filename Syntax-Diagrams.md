@@ -184,12 +184,12 @@
 ### pragmaClauseTICKET
 ![pragmaClauseTICKET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseTICKET.png)
 
+### TicketNumber
+![TicketNumber](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/TicketNumber.png)
+
 ### TicketURL
 
 TicketURL &mdash; RFC3986 compliant URL
-
-### TicketNumber
-![TicketNumber](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/TicketNumber.png)
 
 ### pragmaClauseUNSET
 ![pragmaClauseUNSET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseUNSET.png)
@@ -296,9 +296,9 @@ CONST NonAlphaNumQuotable =
     "[", "]", "^", "_", "`", "{", "}", "|", "~" };
 ```
 
-### extUnicodCharacter
+### ExtUnicodeCharacter
 
-extUnicodCharacter &mdash; Unicode characters with code points above `U+009F`
+ExtUnicodeCharacter &mdash; Unicode characters with code points above `U+009F`
 
 
 ## Ignore Symbols
@@ -307,20 +307,16 @@ extUnicodCharacter &mdash; Unicode characters with code points above `U+009F`
 ![Whitespace](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Whitespace.png)
 
 ### Tabulator
-```modula-2
-CONST ASCII_TAB = CHR(9);
-```
+
+ASCII_TAB &mdash; ASCII/ISO646 Control character with code point `U+09`
 
 ### EndOfLine
 ![EndOfLine](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EndOfLine.png)
 
-### CR
-```modula-2
-CONST ASCII_CR = CHR(13);
-```
+ASCII_LF &mdash; ASCII/ISO646 Control character with code point `U+0D`
 
 ### LF
-```modula-2
-CONST ASCII_LF = CHR(10);
-```
+
+ASCII_LF &mdash; ASCII/ISO646 Control character with code point `U+0A`
+
 
