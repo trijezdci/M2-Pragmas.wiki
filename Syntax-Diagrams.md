@@ -293,3 +293,27 @@ CONST NonAlphaNumQuotable =
     "-", ".", "/", ":", ";", "<", "=", ">", "?", "@",
     "[", "]", "^", "_", "`", "{", "}", "|", "~" };
 ```
+
+## Ignore Symbols
+
+### Whitespace
+![Whitespace](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Whitespace.png)
+
+### Tabulator
+```modula-2
+CONST ASCII_TAB = CHR(9);
+```
+
+### EndOfLine
+![EndOfLine](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EndOfLine.png)
+
+### CR
+```modula-2
+CONST ASCII_CR = CHR(13);
+```
+
+### LF
+```modula-2
+CONST ASCII_LF = CHR(10);
+```
+
