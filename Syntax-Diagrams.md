@@ -282,7 +282,7 @@ RFC3986 compliant URL
 
 ### Space
 
-ASCII/ISO646 Character with code point `U+0020`
+ASCII/ISO646 character with code point `U+0020`
 
 ### EscapedCharacter
 ![EscapedCharacter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EscapedCharacter.png)
@@ -304,16 +304,16 @@ Unicode characters with code points above `U+009F`
 
 ### Tabulator
 
-ASCII/ISO646 Control character with code point `U+09`
+ASCII/ISO646 control character with code point `U+09`
 
 ### EndOfLine
 ![EndOfLine](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EndOfLine.png)
 
 ### CR
-ASCII/ISO646 Control character with code point `U+0D`
+ASCII/ISO646 control character with code point `U+0D`
 
 ### LF
 
-ASCII/ISO646 Control character with code point `U+0A`
+ASCII/ISO646 control character with code point `U+0A`
 
 
