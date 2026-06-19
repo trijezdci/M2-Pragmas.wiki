@@ -189,7 +189,7 @@
 
 ### TicketURL
 
-TicketURL &mdash; RFC3986 compliant URL
+RFC3986 compliant URL
 
 ### pragmaClauseUNSET
 ![pragmaClauseUNSET](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseUNSET.png)
@@ -284,17 +284,13 @@ TicketURL &mdash; RFC3986 compliant URL
 ![EscapedCharacter](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/EscapedCharacter.png)
 
 ### Space
-```modula-2
-CONST Space = CHR(32);
-```
+
+ASCII/ISO646 Character with code point `U+0020`
 
 ### NonAlphaNumQuotable
-```modula-2
-CONST NonAlphaNumQuotable =
-  { "!", "#", "$", "%", "&", "(", ")", "*", "+", ",",
-    "-", ".", "/", ":", ";", "<", "=", ">", "?", "@",
-    "[", "]", "^", "_", "`", "{", "}", "|", "~" };
-```
+`"!"`, `"#"`, `"$"`, `"%"`, `"&"`, `"("`, `")"`, `"*"`, `"+"`, `","`,
+`"-"`, `"."`, `"/"`, `":"`, `";"`, `"<"`, `"="`, `">"`, `"?"`, `"@"`,
+`"["`, `"]"`, `"^"`, `"_"`, `"`"`, `"{"`, `"}"`, `"|"`, `"~"` };
 
 ### ExtUnicodeCharacter
 
