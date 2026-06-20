@@ -214,8 +214,8 @@ RFC3986 compliant URL
 ### implPrefix
 ![implPrefix](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implPrefix.png)
 
-### implDefPragmaName
-![implDefPragmaName](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaName.png)
+### implDefPragmaSymbol
+![implDefPragmaSymbol](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaSymbol.png)
 
 
 # Terminal Symbols
