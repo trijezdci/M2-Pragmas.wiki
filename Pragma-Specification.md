@@ -24,6 +24,7 @@ The following standard pragmas are defined:
 [`ABI`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi),
 [`ADDR`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-addr),
 [`ALIGN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[`ANYORDER`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-anyorder),
 [`ARC`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
 [`BORROWER`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
 [`CONTIGUOUS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-contiguous),
@@ -126,6 +127,24 @@ TYPE Aligned = RECORD <*ALIGN=4*>
   foo <*ALIGN=2*>, bar : INTEGER  ; (* foo is 16-bit aligned, bar is 32-bit aligned *)
   baz, bam <*ALIGN=2*> : INTEGER  ; (* baz is 32-bit aligned, bam is 16-bit aligned *)
 END; (* Aligned *)
+```
+
+
+### Pragma ANYORDER ###
+
+Pragma `ANYORDER` represents a permission for the language processor to reorder fields in a record field list when space optimisation has been requested. The pragma has fieldlist scope.
+
+```antlr
+pragmaANYORDER := ’<*’ ANYORDER ’*>’ ;
+```
+
+```Modula-2
+TYPE Foo = RECORD <*ANYORDER*>
+  ch1 : CHAR;
+  int : INTEGER;
+  ptr : POINTER TO Bar;
+  ch2 : CHAR
+END; (* Foo *)
 ```
 
 
