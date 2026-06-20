@@ -52,6 +52,7 @@ The following standard pragmas are defined:
 [`PRESETS`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets),
 [`PRIVATETO`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
 [`PURE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
+[`RANGE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-range),
 [`RELEASE`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
 [`RESIDENT`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-resident),
 [`RETAIN`](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain),
@@ -624,6 +625,19 @@ pragmaPURE := ’<*’ PURE ’*>’ ;
 
 ```Modula-2
 PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-local state *)
+```
+
+
+### Pragma RANGE ###
+
+Pragma `RANGE` marks an integer type or field in Oberon as a subrange type with the lower and upper bounds given in the pragma's body. The language processor or an external tool can then carry out static range checking and emit a warning if an out of bounds value is assigned.
+
+```antlr
+pragmaRANGE := ’<*’ RANGE '(’ lowerBound .. upperBound ')' '*>’ ;
+```
+
+```Modula-2
+TYPE Months = INTEGER <*RANGE(1..12)*>;
 ```
 
 
