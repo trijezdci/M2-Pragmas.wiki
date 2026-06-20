@@ -228,20 +228,18 @@ RFC3986 compliant URL
 ### LetterOrDigit
 ![LetterOrDigit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LetterOrDigit.png)
 
+### TitleOrSnakeCaseIdent
+![TitleOrSnakeCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/TitleOrSnakeCaseIdent.png)
+
+### TitleCaseIdent
+![TitleCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/TitleCaseIdent.png)
+
+### SnakeCaseIdent
+![SnakeCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SnakeCaseIdent.png)
+
 ### LowerCaseIdent
 ![LowerCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LowerCaseIdent.png)
 
-### LowerCaseLetterOrDigit
-![LowerCaseLetterOrDigit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/LowerCaseLetterOrDigit.png)
-
-### CamelOrSnakeCaseIdent
-![CamelOrSnakeCaseIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CamelOrSnakeCaseIdent.png)
-
-### CamelCaseIdentTail
-![CamelCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CamelCaseIdentTail.png)
-
-### SnakeCaseIdentTail
-![SnakeCaseIdentTail](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/SnakeCaseIdentTail.png)
 
 ## Numeric Literals
 
@@ -262,6 +260,7 @@ RFC3986 compliant URL
 
 ### CharacterCode
 ![CharacterCode](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/CharacterCode.png)
+
 
 ## Character Strings
 
