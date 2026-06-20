@@ -633,11 +633,11 @@ PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-loc
 Pragma `RANGE` marks an integer type or field in Oberon as a subrange type with the lower and upper bounds given in the pragma's body. The language processor or an external tool can then carry out static range checking and emit a warning if an out of bounds value is assigned.
 
 ```antlr
-pragmaRANGE := ’<*’ RANGE '(’ lowerBound '..' upperBound ')' '*>’ ;
+pragmaRANGE := ’(*$’ RANGE '(’ lowerBound '..' upperBound ')' '*)’ ;
 ```
 
 ```oberon
-TYPE Months = INTEGER <*RANGE(1..12)*>;
+TYPE Months = INTEGER (*$RANGE(1..12)*);
 ```
 
 
