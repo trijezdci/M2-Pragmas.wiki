@@ -3,9 +3,19 @@
 ## Pragma Blocks
 
 ### pragmaBlock
+
+| Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon |
+| :---: | :---: | :---: | :---: | :---: |
+| ❌ | ❌ | ⚫ | ⚫ | ❌ |
+
 ![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
 
 ### altPragmaBlock
+
+| Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon |
+| :---: | :---: | :---: | :---: | :---: |
+| ⚫ | ⚫ | ❌ | ❌ | ⚫ |
+
 ![altPragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/altPragmaBlock.png)
 
 ### pragmaBody
