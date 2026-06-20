@@ -132,7 +132,7 @@ END; (* Aligned *)
 
 ### Pragma ANYORDER ###
 
-Pragma `ANYORDER` represents a permission for the language processor to reorder fields in a record when space optimisation has been requested. The pragma has (record scope)[https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#record-scope].
+Pragma `ANYORDER` represents a permission for the language processor to reorder fields in a record when space optimisation has been requested. The pragma has [record scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#record-scope).
 
 ```antlr
 pragmaANYORDER := ’<*’ ANYORDER ’*>’ ;
