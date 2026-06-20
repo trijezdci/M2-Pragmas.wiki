@@ -146,7 +146,7 @@
 
 | Pascal | Modula-2 | Oberon |
 | :---: | :---: | :---: |
-| ❌ | ❌ | ◯ |
+| ❌ | ❌ | ⚫ |
 
 ![pragmaClauseRANGE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRANGE.png)
 
