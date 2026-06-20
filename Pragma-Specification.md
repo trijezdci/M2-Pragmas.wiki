@@ -142,7 +142,6 @@ pragmaANYORDER := ’<*’ ANYORDER ’*>’ ;
 TYPE Foo = RECORD <*ANYORDER*>
   ch1 : CHAR;
   int : INTEGER;
-  ptr : POINTER TO Bar;
   ch2 : CHAR
 END; (* Foo *)
 ```
