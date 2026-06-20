@@ -144,7 +144,7 @@
 
 ### pragmaClauseRANGE
 
-$\Large\color{red}{\textsf{\textbf{Oberon ONLY!!!}}}$
+$\Large\color{red}{\textsf{\textbf{!!!Oberon ONLY!!!}}}$
 <br>
 ![pragmaClauseRANGE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRANGE.png)
 
