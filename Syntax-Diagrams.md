@@ -45,6 +45,11 @@
 ![pragmaClauseANYORDER](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseANYORDER.png)
 
 ### pragmaClauseARC
+
+| Pascal | Modula-2 | Oberon |
+| :---: | :---: | :---: |
+| ❌ | ⚫ | ❌ |
+
 ![pragmaClauseARC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseARC.png)
 
 ### pragmaClauseBORROWER
@@ -78,6 +83,11 @@
 ![pragmaClauseFORWARD](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFORWARD.png)
 
 ### pragmaClauseGC
+
+| Pascal | Modula-2 | Oberon |
+| :---: | :---: | :---: |
+| ❌ | ⚫ | ❌ |
+
 ![pragmaClauseGC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseGC.png)
 
 ### pragmaClauseGENERATED
@@ -166,12 +176,22 @@
 ![pragmaClauseRANGE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRANGE.png)
 
 ### pragmaClauseRELEASE
+
+| Pascal | Modula-2 | Oberon |
+| :---: | :---: | :---: |
+| ❌ | ⚫ | ❌ |
+
 ![pragmaClauseRELEASE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRELEASE.png)
 
 ### pragmaClauseRESIDENT
 ![pragmaClauseRESIDENT](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRESIDENT.png)
 
 ### pragmaClauseRETAIN
+
+| Pascal | Modula-2 | Oberon |
+| :---: | :---: | :---: |
+| ❌ | ⚫ | ❌ |
+
 ![pragmaClauseRETAIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRETAIN.png)
 
 ### pragmaClauseSINGLEASSIGN
