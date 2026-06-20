@@ -31,6 +31,9 @@
 ### pragmaClauseALIGN
 ![pragmaClauseALIGN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseALIGN.png)
 
+### pragmaClauseANYORDER
+![pragmaClauseANYORDER](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseANYORDER.png)
+
 ### pragmaClauseARC
 ![pragmaClauseARC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseARC.png)
 
@@ -138,6 +141,12 @@
 
 ### pragmaClausePURE
 ![pragmaClausePURE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePURE.png)
+
+### pragmaClauseRANGE
+
+$\Large\color{red}{\textsf{\textbf{Oberon ONLY!!!}}}$
+<br>
+![pragmaClauseRANGE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRANGE.png)
 
 ### pragmaClauseRELEASE
 ![pragmaClauseRELEASE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRELEASE.png)
