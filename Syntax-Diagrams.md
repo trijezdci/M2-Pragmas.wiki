@@ -135,6 +135,11 @@
 ![pragmaClauseOWNER](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseOWNER.png)
 
 ### pragmaClausePACKED
+
+| Pascal | Modula-2 | Oberon |
+| :---: | :---: | :---: |
+| ❌ | ⚫ | ⚫ |
+
 ![pragmaClausePACKED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePACKED.png)
 
 ### pragmaClausePADBITS
