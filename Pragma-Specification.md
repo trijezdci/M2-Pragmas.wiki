@@ -633,10 +633,10 @@ PROCEDURE foo ( bar : Bar ) : Baz <*PURE*> ; (* will not read nor modify non-loc
 Pragma `RANGE` marks an integer type or field in Oberon as a subrange type with the lower and upper bounds given in the pragma's body. The language processor or an external tool can then carry out static range checking and emit a warning if an out of bounds value is assigned.
 
 ```antlr
-pragmaRANGE := ’<*’ RANGE '(’ lowerBound .. upperBound ')' '*>’ ;
+pragmaRANGE := ’<*’ RANGE '(’ lowerBound '..' upperBound ')' '*>’ ;
 ```
 
-```Modula-2
+```oberon
 TYPE Months = INTEGER <*RANGE(1..12)*>;
 ```
 
@@ -717,12 +717,12 @@ userDefinedMsg := ":" customMsg ( "|" altCustomMsg )?
 alias altCustomMsg = customMsg ; /* used if false */
 
 .pragmaDenoter :=
-  ABI | ADDR | ALIGN | ARC | BORROWER | CONTIGUOUS | DEPRECATED | DETM |
-  ENCODING | ENDFWD | FFI | FFIDENT | FORWARD | GC | GENERATED | IN |
+  ABI | ADDR | ALIGN | ANYORDER | ARC | BORROWER | CONTIGUOUS | DEPRECATED |
+  DETM | ENCODING | ENDFWD | FFI | FFIDENT | FORWARD | GC | GENERATED | IN |
   INLINE | LEADBITS | LOWLATENCY | MEMALIGN | MSG | NOINLINE | NORETURN |
-  OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | RELEASE |
-  RESIDENT | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET | VARIANT |
-  VOLATILE | WEAK | implDefPragmaDenoter ;
+  OUT | OWNER | PACKED | PADBITS | PRESETS | PRIVATETO | PURE | RANGE |
+  RELEASE | RESIDENT | RETAIN | SINGLEASSIGN | TELL | TICKET | UNSET |
+  VARIANT | VOLATILE | WEAK | implDefPragmaDenoter ;
 
 msgText :=
   String | constQualident ;
