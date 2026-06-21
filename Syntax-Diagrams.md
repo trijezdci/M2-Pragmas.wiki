@@ -4,17 +4,17 @@
 
 ### pragmaBlock
 
-| Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon |
-| :---: | :---: | :---: | :---: | :---: |
-| ❌ | ❌ | ⚫ | ⚫ | ❌ |
+Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
+:---: | :---: | :---: | :---: | :---:
+✕ | ✕ | ◯ | ◯ | ✕
 
 ![pragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaBlock.png)
 
 ### altPragmaBlock
 
-| Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon |
-| :---: | :---: | :---: | :---: | :---: |
-| ⚫ | ⚫ | ❌ | ❌ | ⚫ |
+Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
+:---: | :---: | :---: | :---: | :---:
+◯ | ◯ | ✕ | ✕ | ◯
 
 ![altPragmaBlock](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/altPragmaBlock.png)
 
@@ -46,9 +46,9 @@
 
 ### pragmaClauseARC
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ⚫ | ❌ |
+Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
+:---: | :---: | :---: | :---: | :---:
+✕ | ✕ | ✕ | ◯ | ✕
 
 ![pragmaClauseARC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseARC.png)
 
@@ -84,9 +84,9 @@
 
 ### pragmaClauseGC
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ⚫ | ❌ |
+Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
+:---: | :---: | :---: | :---: | :---:
+✕ | ✕ | ✕ | ◯ | ✕
 
 ![pragmaClauseGC](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseGC.png)
 
@@ -146,9 +146,9 @@
 
 ### pragmaClausePACKED
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ⚫ | ⚫ |
+Pascal | Modula-2 | Oberon
+:---: | :---: | :---:
+✕ | ◯ | ◯
 
 ![pragmaClausePACKED](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClausePACKED.png)
 
@@ -169,17 +169,17 @@
 
 ### pragmaClauseRANGE
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ❌ | ⚫ |
+Pascal | Modula-2 | Oberon
+:---: | :---: | :---:
+✕ | ✕ | ◯
 
 ![pragmaClauseRANGE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRANGE.png)
 
 ### pragmaClauseRELEASE
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ⚫ | ❌ |
+Pascal | Modula-2 | Oberon
+:---: | :---: | :---:
+✕ | ◯ | ✕
 
 ![pragmaClauseRELEASE](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRELEASE.png)
 
@@ -188,9 +188,9 @@
 
 ### pragmaClauseRETAIN
 
-| Pascal | Modula-2 | Oberon |
-| :---: | :---: | :---: |
-| ❌ | ⚫ | ❌ |
+Pascal | Modula-2 | Oberon
+:---: | :---: | :---:
+✕ | ◯ | ✕
 
 ![pragmaClauseRETAIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseRETAIN.png)
 
