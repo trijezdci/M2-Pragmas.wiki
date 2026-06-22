@@ -73,6 +73,9 @@ Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
 ### codePointSample
 ![codePointSample](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/codePointSample.png)
 
+### pragmaClauseENDFWD
+![pragmaClauseENDFWD](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseENDFWD.png)
+
 ### pragmaClauseFFI
 ![pragmaClauseFFI](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseFFI.png)
 
@@ -119,6 +122,9 @@ Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
 
 ### pragmaClauseLEADBITS
 ![pragmaClauseLEADBITS](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseLEADBITS.png)
+
+### pragmaClauseLOWLATENCY
+![pragmaClauseLOWLATENCY](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseLOWLATENCY.png)
 
 ### pragmaClauseMEMALIGN
 ![pragmaClauseMEMALIGN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseMEMALIGN.png)
