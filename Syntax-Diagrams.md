@@ -263,6 +263,8 @@ RFC3986 compliant URL
 ### implDefPragmaSymbol
 ![implDefPragmaSymbol](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaSymbol.png)
 
+## Expressions
+
 ### inPragmaExpr
 ![inPragmaExpr](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaExpr.png)
 
