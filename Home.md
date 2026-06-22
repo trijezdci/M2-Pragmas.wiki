@@ -11,9 +11,11 @@ This document represents a common portable pragma specification for Wirthian lan
 ### Pragma Specification ###
 [Pragma Specification](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification)
 
-### Syntax Diagrams ###
+### Pragma Grammar ###
+
+#### Syntax Diagrams ####
 [Syntax Diagrams](https://github.com/trijezdci/M2-Pragmas/blob/main/grammar/Syntax-Diagrams)
 
-#### Grammar ####
+#### EBNF ####
 [EBNF](https://github.com/trijezdci/M2-Pragmas/blob/main/grammar/pragma-grammar.gll)
 
