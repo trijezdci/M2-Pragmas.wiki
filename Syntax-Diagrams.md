@@ -263,6 +263,24 @@ RFC3986 compliant URL
 ### implDefPragmaSymbol
 ![implDefPragmaSymbol](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/implDefPragmaSymbol.png)
 
+### inPragmaExpr
+![inPragmaExpr](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaExpr.png)
+
+### inPragmaSimpleExpr
+![inPragmaSimpleExpr](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaSimpleExpr.png)
+
+### inPragmaTerm
+![inPragmaTerm](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaTerm.png)
+
+### inPragmaSimpleTerm
+![inPragmaSimpleTerm](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaSimpleTerm.png)
+
+### inPragmaFactor
+![inPragmaFactor](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/inPragmaFactor.png)
+
+### funcIdent
+![funcIdent](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/funcIdent.png)
+
 
 # Terminal Symbols
 
