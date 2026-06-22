@@ -189,10 +189,10 @@ END; (* Foo *)
 
 The following pragmas are mutually exclusive when applied to the same scope or overlapping scope:
 
-* ABI and FFI
-* ARC and GC
-* ONWER and BORROWER
-* PURE, WEAK and DETM
-* IN and OUT
-* INLINE and NOINLINE
-* RELEASE and RETAIN
+* `ABI` and `FFI`
+* `ARC` and `GC`
+* `OWNER` and `BORROWER`
+* `PURE`, `WEAK` and `DETM`
+* `IN` and `OUT`
+* `INLINE` and `NOINLINE`
+* `RELEASE` and `RETAIN`
