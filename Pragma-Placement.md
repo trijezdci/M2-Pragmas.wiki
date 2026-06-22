@@ -27,19 +27,56 @@ A _pragma clause_ is the smallest unit of composition for pragmas. It consists o
 
 A pragma clause that may not be placed together with other clauses in a single pragma block is called a _standalone pragma clause_. Standalone pragma clauses are:
 
-ENCODING, ENDFWD, FORWARD, GENERATED, MSG, PRESETS, TELL, TICKET, UNSET and VARIANT.
-
+[**`ENCODING`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
+[**`ENDFWD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-endfwd),
+[**`FORWARD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-forward),
+[**`GENERATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-generated),
+[**`MSG`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-msg),
+[**`PRESETS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-presets),
+[**`TELL`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-tell),
+[**`TICKET`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ticket),
+[**`UNSET`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-unset) and
+[**`VARIANT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-variant).
 
 ### Multi-Clause Pragmas
 
 A pragma clause that may be placed together with other clauses in a single pragma block is called a _combinable pragma clause_. Combinable pragma clauses are:
 
-ABI, ADDR, ALIGN, ARC, BORROWER, CONTIGUOUS, DEPRECATED, DETM, FFI, FFIDENT, GC, IN, INLINE, LEADBITS, LOWLATENCY, MEMALIGN, NOINLINE, NORETURN, OUT, OWNER, PACKED, PADBITS, PRIVATETO, PURE, RELEASE, RESIDENT, RETAIN, SINGLEASSIGN, VOLATILE and WEAK.
-
+[**`ABI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi),
+[**`ADDR`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-addr),
+[**`ALIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align),
+[**`ARC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
+[**`BORROWER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower),
+[**`CONTIGUOUS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-contiguous),
+[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated),
+[**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-detm),
+[**`FFI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffi),
+[**`FFIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident),
+[**`GC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-gc),
+[**`IN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in),
+[**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline),
+[**`LEADBITS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-leadbits),
+[**`LOWLATENCY`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-lowlatency),
+[**`MEMALIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-memalign),
+[**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noinline),
+[**`NORETURN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noreturn),
+[**`OUT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out),
+[**`OWNER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner),
+[**`PACKED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-packed),
+[**`PADBITS`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-padbits),
+[**`PRIVATETO`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
+[**`PURE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
+[**`RELEASE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release),
+[**`RESIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-resident),
+[**`RETAIN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain),
+[**`SINGLEASSIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-singleassign),
+[**`VOLATILE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-volatile) and
+[**`WEAK`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak).
 
 ### Adjacent Pragma Blocks
 
-...
+A pragma block may be followed by one or more adjacent pragma blocks.
+
 
 ## Pragma Placement By Scope
 
@@ -133,3 +170,17 @@ Pragmas with [point-forward scope](https://github.com/trijezdci/M2-Pragmas/wiki/
 
 Pragmas [without scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#no-scope) may be placed anywhere within a source file, after any and all pragmas with file scope, anywhere an import, a declaration or definition, a statement or a comment may appear.
 
+
+## Mutual Exclusion
+
+### List and Item Scope Overlap Exclusion
+
+No pragma may be placed in a list scope where a pragma has been placed in list item scope.
+
+```modula-2
+TYPE Foo = RECORD
+  a, b : Bar <*ALIGN=2*> ; (* valid *)
+  c <*ALIGN=2*>, d : Baz;  (* valid *)
+  e <*PADBITS=2*>, f : Bam <*ALIGN=2*> (* invalid *)
+END; (* Foo *)
+```
