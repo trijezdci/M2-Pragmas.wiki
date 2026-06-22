@@ -235,7 +235,7 @@ alias characterCode = NumberLiteral ;
 The pragma controls which characters are permitted within quoted literals and comments within the enclosing source file.
 
 | BOM       | Encoding      | Characters Permitted in Quoted Literals and Comments      |
-|-----------|---------------|-----------------------------------------------------------|
+|:---------:|:-------------:|:---------------------------------------------------------:|
 | No BOM    | not specified | only characters permitted by the grammar                  |
 |           | `ASCII`       |                                                           |
 |           | `UTF8`        | additionally any printable character encodable in UTF8    |
@@ -590,7 +590,7 @@ A pragma file may contain any number of block comments, any number of `MSG` and 
 ```antlr
 pragmaFile := ( blockComment* externalPragmas* )* ;
 
-externalPragmas := pragmaMSG | pragmaTell | implDefPragmaBlock ;
+externalPragmas := pragmaMSG | pragmaTELL | implDefPragmaBlock ;
 
 implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
 ```
