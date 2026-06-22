@@ -173,7 +173,7 @@ Pragmas [without scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scop
 
 ## Mutual Exclusion
 
-### List and Item Scope Overlap Exclusion
+### Scope Exclusion
 
 No pragma may be placed in a list scope where a pragma has been placed in list item scope.
 
@@ -184,3 +184,15 @@ TYPE Foo = RECORD
   e <*PADBITS=2*>, f : Bam <*ALIGN=2*> (* invalid *)
 END; (* Foo *)
 ```
+
+### Logical Exclusion
+
+The following pragmas are mutually exclusive when applied to the same scope or overlapping scope:
+
+* ABI and FFI
+* ARC and GC
+* ONWER and BORROWER
+* PURE, WEAK and DETM
+* IN and OUT
+* INLINE and NOINLINE
+* RELEASE and RETAIN
