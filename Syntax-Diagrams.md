@@ -99,8 +99,17 @@ Pascal | PIM M2 | ISO M2 | M2 R10 | Oberon
 ### dateStamp
 ![dateStamp](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/dateStamp.png)
 
+### year
+![year](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/year.png)
+
+### month, day
+![month, day](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/month.png)
+
 ### timeStamp
 ![timeStamp](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/timeStamp.png)
+
+### hours, minutes, seconds, tzOffset
+![hours, minutes, seconds, tzOffset](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/hours.png)
 
 ### pragmaClauseIN
 ![pragmaClauseIN](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/pragmaClauseIN.png)
@@ -314,6 +323,9 @@ RFC3986 compliant URL
 
 ### Digit
 ![Digit](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/Digit.png)
+
+### DigitPair
+![DigitPair](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/DigitPair.png)
 
 ### AddressLiteral
 ![AddressLiteral](https://github.com/trijezdci/Pragma-Syntax-Diagrams/blob/main/img/AddressLiteral.png)
