@@ -12,9 +12,9 @@ This specification distinguishes two kinds:
 
 ## Pragma Symbol Naming ##
 * Pragma symbols of standard pragmas are always in all-uppercase
-* Pragma symbols of implementation defined pragmas may **not** be in all-uppercase
+* Pragma symbols of implementation defined pragmas must be in title case or snake case.
 * Denoters of implementation defined pragmas are qualified with an implementation prefix.
-* Implementation prefix and denoters follow the syntax of `StdIdent`.
+* The implementation prefix is always in lowercase.
 
 
 ## Standard Pragmas ##
