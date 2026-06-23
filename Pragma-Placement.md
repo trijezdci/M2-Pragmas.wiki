@@ -8,6 +8,8 @@ A _pragma block_ consists of an opening and closing delimiter and a _pragma body
 ```antlr
 pragmaBlock := '<*' pragmaBody '*>' ;
 ```
+The length of a pragma block including delimiters shall not exceed 255 characters.
+
 
 ### Pragma Body
 
@@ -189,10 +191,18 @@ END; (* Foo *)
 
 The following pragmas are mutually exclusive when applied to the same scope or overlapping scope:
 
-* `ABI` and `FFI`
-* `ARC` and `GC`
-* `OWNER` and `BORROWER`
-* `PURE`, `WEAK` and `DETM`
-* `IN` and `OUT`
-* `INLINE` and `NOINLINE`
-* `RELEASE` and `RETAIN`
+* [**`ABI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi) and
+ [**`FFI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffi)
+* [**`ARC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc) and
+ [**`GC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-gc)
+* [**`OWNER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-owner) and
+ [**`BORROWER`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-borrower)
+* [**`PURE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-pure),
+ [**`WEAK`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-weak) and
+ [**`DETM`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-detm)
+* [**`IN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-in) and
+ [**`OUT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-out)
+* [**`INLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-inline) and
+ [**`NOINLINE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-noinline)
+* [**`RELEASE`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-release) and
+ [**`RETAIN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-retain)
