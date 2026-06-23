@@ -588,11 +588,20 @@ MODULE Main; <*PRESETS=common, fooproj*>
 A pragma file may contain any number of block comments, any number of `MSG` and `TELL` pragmas, and any number of implementation defined pragmas for compiler settings, in any order, but not any other syntax.
 
 ```antlr
-pragmaFile := ( blockComment* externalPragmas* )* ;
+pragmaFile :=
+  ( blockComment* externalPragmas* )* ;
 
-externalPragmas := pragmaMSG | pragmaTELL | implDefPragmaBlock ;
+externalPragmas :=
+  pragmaMSG | pragmaTELL | inPragFileImplDefPragmaBlock ;
 
-implDefPragmaBlock := '<*' implDefPragmaBody ( ';' implDefPragmaBody )* '*>' ;
+inPragFileImplDefPragmaBlock :=
+  '<*' inPragFileImplDefPragmaDenoter ( ';' inPragFileImplDefPragmaDenoter )* '*>' ;
+
+inPragFileImplDefPragmaDenoter :=
+  ( implPrefix '.' )? ImplDefPragmaSymbol ;
+
+alias implPrefix = lowerCaseIdent ;
+alias implDefPragmaSymbol = TitleOrSnakeCaseIdent ;
 ```
 
 The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
