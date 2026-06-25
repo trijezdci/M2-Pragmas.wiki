@@ -613,7 +613,7 @@ pragmaFileName := basename '.' compilerID '.prag' ;
 
 ### Pragma PRIVATETO ###
 
-A `PRIVATETO` pragma may follow the identifier in the header of a definition module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error.
+A `PRIVATETO` pragma may follow the identifier in the header of a definition or interface module and marks the module for private use by modules listed in its body. When such a module is imported by any module not listed, a compile time warning shall be emitted. A compiler switch shall be provided to promote the warning to an error. The pragma is intended as a better alternative to local modules.
 
 ```antlr
 pragmaPRIVATETO := ’<*’ PRIVATETO '=' identList ’*>’ ;
