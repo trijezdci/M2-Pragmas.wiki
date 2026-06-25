@@ -8,7 +8,7 @@ A *pragma block* consists of an opening and closing delimiter and a *pragma body
 ```antlr
 pragmaBlock := '<*' pragmaBody '*>' ;
 ```
-The length of a pragma block including delimiters, line breaks and `NUL` termination shall not exceed a buffer size of 512 octets.
+The length of a pragma block including delimiters, line breaks and `NUL` termination shall not exceed a buffer size of 1024 octets.
 
 
 ### Pragma Body
