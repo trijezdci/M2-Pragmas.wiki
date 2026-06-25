@@ -2,18 +2,18 @@
 
 ### Pragma Block
 
-The largest unit of composition for pragmas is the _pragma block_.
-A _pragma block_ consists of an opening and closing delimiter and a _pragma body_.
+The largest unit of composition for pragmas is the *pragma block*.
+A *pragma block* consists of an opening and closing delimiter and a *pragma body*.
 
 ```antlr
 pragmaBlock := '<*' pragmaBody '*>' ;
 ```
-The length of a pragma block including delimiters shall not exceed 255 characters.
+The length of a pragma block including delimiters, line breaks and `NUL` termination shall not exceed a buffer size of 512 octets.
 
 
 ### Pragma Body
 
-The _pragma body_ consists of one or more _pragma clauses_. There are three categories: standalone clauses, combinable clauses and implementation defined clauses.
+The _pragma body_ consists of one or more *pragma clauses*. There are three categories: standalone clauses, combinable clauses and implementation defined clauses.
 
 ```antlr
 pragmaBody := standalonePragmaClause | pragmaClauseSeq | implDefPragmaClause ;
@@ -21,13 +21,13 @@ pragmaBody := standalonePragmaClause | pragmaClauseSeq | implDefPragmaClause ;
 
 ### Pragma Clause
 
-A _pragma clause_ is the smallest unit of composition for pragmas. It consists of one or more tokens that encode the pragma's semantic information.
+A *pragma clause* is the smallest unit of composition for pragmas. It consists of one or more tokens that encode the pragma's semantic information.
 
 ## Pragma Grouping
 
 ### Standalone Pragmas
 
-A pragma clause that may not be placed together with other clauses in a single pragma block is called a _standalone pragma clause_. Standalone pragma clauses are:
+A pragma clause that may not be placed together with other clauses in a single pragma block is called a *standalone pragma clause*. Standalone pragma clauses are:
 
 [**`ENCODING`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-encoding),
 [**`ENDFWD`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-endfwd),
@@ -42,7 +42,7 @@ A pragma clause that may not be placed together with other clauses in a single p
 
 ### Multi-Clause Pragmas
 
-A pragma clause that may be placed together with other clauses in a single pragma block is called a _combinable pragma clause_. Combinable pragma clauses are:
+A pragma clause that may be placed together with other clauses in a single pragma block is called a *combinable pragma clause*. Combinable pragma clauses are:
 
 [**`ABI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi),
 [**`ADDR`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-addr),
@@ -95,7 +95,7 @@ possibly before or after a comment, but **always before** the module header.
 
 ### Module Scope
 
-Pragmas with [module scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#module-scope) may be placed at the end of the module header **before** the terminating semicolon.
+Pragmas with [module scope](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Scopes#module-scope) may be placed at the end of the module header of a top-level module **before** the terminating semicolon. Pragmas must **not** be placed in the header of any local module.
 
 
 ### Constant Scope
