@@ -259,10 +259,10 @@ To aid code portability, implementations that support legacy character encodings
 | `"EBCDIC"` | *None* | EBCDIC (Host-dependent default) | IBM Mainframe (OS/390) and Midrange (OS/400) systems |
 | `"ISO-8859-1"` | `"Latin-1"` | ISO/IEC 8859-1 (Western European) | Project Oberon |
 | `"ISO-8859-2"` | `"Latin-2"` | ISO/IEC 8859-2 (Central European) | Unix and Linux systems |
-| `"ISO-8859-5"` | *None* | ISO/IEC 8859-5 (Cyrillic) | ISO standard 8-bit Cyrillic systems. |
+| `"ISO-8859-5"` | *None* | ISO/IEC 8859-5 (Cyrillic) | ISO standard 8-bit Cyrillic systems |
 | `"CP-1250"` | `"Windows-1250"` | Windows-1250 (Central European) | Windows systems |
 | `"CP-1251"` | `"Windows-1251"` | Windows-1251 (Cyrillic) | Oberon and Component Pascal on Windows |
-| `"KOI8-R"` | *None* | KOI8-R (Cyrillic) | Soviet Unix and BSD systems |
+| `"KOI8-R"` | *None* | KOI8-R (Cyrillic) | Soviet-era Encoding for Unix and BSD systems |
 
 
 #### Encoding Verification ####
