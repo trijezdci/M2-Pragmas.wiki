@@ -262,7 +262,7 @@ To aid code portability, implementations that support legacy character encodings
 | `"ISO-8859-5"` | *None* | ISO/IEC 8859-5 (Cyrillic) | ISO standard 8-bit Cyrillic systems. |
 | `"CP-1250"` | `"Windows-1250"` | Windows-1250 (Central European) | Windows systems |
 | `"CP-1251"` | `"Windows-1251"` | Windows-1251 (Cyrillic) | Oberon and Component Pascal on Windows |
-| `"KOI8-R"` | *None* | KOI8-R (Cyrillic) | Unix-based Wirthian languages in Eastern Europe. |
+| `"KOI8-R"` | *None* | KOI8-R (Cyrillic) | Soviet Unix and BSD systems |
 
 
 #### Encoding Verification ####
