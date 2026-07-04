@@ -247,7 +247,7 @@ The pragma controls which characters are permitted within quoted literals and co
 
 An implementation that supports ASCII only, shall recognise encoding specifier `ASCII` and ignore any UTF8 BOM but reject any non-ASCII characters within the source file. An implementation that supports UTF8 shall recognise encoding specifiers `ASCII` and `UTF8`. Support for any other encodings is implementation defined. Only one encoding pragma per source file is permitted.
 
-If any unsupported or unknown encoding specifier is encountered, the implementation shall abort and emit a fatal error message. If any character is encountered that does not match the specified encoding, the implementation shall abort and emit a fatal error message.
+If any unsupported or unknown encoding specifier is encountered, the implementation shall abort and emit a fatal error message.
 
 
 #### Encoding Specifiers for Legacy Support
