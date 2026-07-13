@@ -316,7 +316,8 @@ alias ForeignIdentifier = QuotedLiteral ;
 ```Modula-2
 (* Interface to an OpenVMS SMG library routine *)
 PROCEDURE PasteVirtualDisplay
-  ( displayID, pasteboardID : INTEGER; row, column : INTEGER ) : CARDINAL <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>;
+  ( displayID, pasteboardID : INTEGER; row, column : INTEGER ) : CARDINAL
+  <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>;
 ```
 
 
