@@ -38,15 +38,15 @@ Pragmas with module scope apply to the module. The following pragmas **always** 
 [**`PRIVATETO`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-privateto),
 [**`GC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-gc),
 [**`ARC`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-arc),
-[**`ABI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi),
-[**`FFI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffi) and
-[**`FFIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident).
+[**`ABI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-abi) and
+[**`FFI`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffi).
 
 
 Whereas the following pragmas **may** have module scope, depending on their placement.
 
 [**`ALIGN`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-align) and
-[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated).
+[**`DEPRECATED`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-deprecated) and
+[**`FFIDENT`**](https://github.com/trijezdci/M2-Pragmas/wiki/Pragma-Specification#pragma-ffident).
 
 
 ### Constant Scope
